@@ -30,6 +30,20 @@ import PluginHero from '@site/src/components/PluginHero';
 
 ---
 
+## Mise à jour
+
+Après chaque mise à jour du plugin :
+
+1. Aller dans la **Console** MatterBridge
+2. Cliquer sur **Installer plugin MB** puis **Redémarrer**
+3. Cliquer sur **Synchroniser**
+
+:::caution
+Ne pas sauter cette étape — le plugin MatterBridge embarqué doit être réinstallé pour prendre en compte les nouveaux types d'équipements et corrections.
+:::
+
+---
+
 ## Pré-requis
 
 - **Debian 12** minimum
@@ -84,9 +98,11 @@ Cliquer sur le bouton **Ajouter un équipement** — une fenêtre s'ouvre avec t
 
 ![addequipment](/img/plugins/jeebridge/addequipment.png)
 
-- **Unitaire** — sélectionner un équipement existant
+- **Unitaire** — sélectionner un équipement existant. Un sélecteur **Forcer le type Matter** permet de forcer le type Matter détecté automatiquement (optionnel)
 - **Multiple** — sélectionner plusieurs équipements regroupés par plugin. Tous les équipements sont affichés, mais ceux réellement compatibles (avec des types génériques reconnus) sont distingués visuellement
-- **Custom** — créer une prise virtuelle ON/OFF et y associer une série d'actions paramétrables directement dans le plugin. Équivalent des actions d'entrée ou de sortie de mode du plugin Mode
+- **Custom** — créer un device virtuel ON/OFF et y associer une série d'actions paramétrables directement dans le plugin. Choisissez le **type Matter** : *Prise ON/OFF* ou *Lumière ON/OFF*. Équivalent des actions d'entrée ou de sortie de mode du plugin Mode
+
+Une fois l'équipement sauvegardé, un **bandeau de statut d'export** s'affiche en haut de la page. Il indique si l'équipement est bien exporté vers Matter ou, le cas échéant, le motif d'exclusion (source manquante, commandes requises absentes, type non reconnu…).
 
 Par exemple, nommez un device custom "Télé" et dites :
 - *"Allume la Télé"* — déclenche les actions configurées sur **ON** (allumer la télé, lancer le mode ambiance lumières télé)
@@ -115,6 +131,7 @@ Accessible via **Analyse > Santé** ou depuis la page du plugin, la santé véri
 - **Port Matter** — le port Matter (5540 par défaut) est en écoute
 - **Interfaces IPv4 / IPv6** — les interfaces réseau disponibles dans le conteneur
 - **MatterBridge vers Jeedom** — le conteneur peut rappeler Jeedom (callback authentifié)
+- **Image Docker** — image configurée, image en cours d'exécution et version MatterBridge détectée
 - **Fabrics Matter** — les contrôleurs appairés (Alexa, Apple Home, Google Home)
 - **Équipements synchronisés** — comparaison entre les équipements Jeedom et les devices MatterBridge
 - **Découverte Matter / mDNS** — rappel informatif, vérifiable uniquement côté contrôleur (IPv6 et multicast UDP 5353 doivent circuler sur le LAN)
@@ -132,7 +149,9 @@ Depuis la console vous pouvez :
 - **Démarrer / Arrêter** MatterBridge
 - **Installer le plugin** matterbridge-jeebridge dans MatterBridge
 - **Redémarrer** MatterBridge après l'installation du plugin
+- **Mettre à jour l'image Docker** (avec confirmation avant redémarrage du conteneur)
 - **Consulter les logs** en temps réel pour diagnostiquer les problèmes
+- **État de synchronisation** — date et nombre de devices de la dernière synchro Jeedom → MatterBridge
 
 ---
 

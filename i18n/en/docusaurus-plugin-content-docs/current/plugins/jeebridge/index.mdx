@@ -21,6 +21,20 @@ import PluginHero from '@site/src/components/PluginHero';
 
 ---
 
+## Update
+
+After each plugin update:
+
+1. Go to the MatterBridge **Console**
+2. Click **Install MB plugin** then **Restart**
+3. Click **Synchronize**
+
+:::caution
+Do not skip this step — the embedded MatterBridge plugin must be reinstalled to apply new device types and fixes.
+:::
+
+---
+
 ## Prerequisites
 
 - **Debian 12** minimum
@@ -75,9 +89,11 @@ Click the **Add device** button — a window opens with three choices:
 
 ![addequipment](/img/plugins/jeebridge/addequipment.png)
 
-- **Single** — select an existing device
+- **Single** — select an existing device. A **Force Matter type** selector lets you override the auto-detected Matter type (optional)
 - **Multiple** — select several devices grouped by plugin. All devices are shown, but truly compatible ones (with recognized generic types) are visually distinguished
-- **Custom** — create a virtual ON/OFF switch and associate a series of configurable actions directly in the plugin. Similar to the Mode plugin's entry/exit actions
+- **Custom** — create a virtual ON/OFF device and associate a series of configurable actions directly in the plugin. Choose the **Matter type**: *ON/OFF Outlet* or *ON/OFF Light*. Similar to the Mode plugin's entry/exit actions
+
+Once the device is saved, an **export status banner** is displayed at the top of the page. It indicates whether the device is properly exported to Matter or, if not, the reason for exclusion (missing source, required commands absent, unrecognized type…).
 
 For example, name a custom device "TV" and say:
 - *"Turn on the TV"* — triggers the actions configured on **ON** (turn on the TV, set ambient lighting mode for TV)
@@ -106,6 +122,7 @@ Accessible via **Analysis > Health** or from the plugin page, the health check v
 - **Matter Port** — the Matter port (5540 by default) is listening
 - **IPv4 / IPv6 Interfaces** — network interfaces available in the container
 - **MatterBridge to Jeedom** — the container can call back Jeedom (authenticated callback)
+- **Docker Image** — configured image, running image and detected MatterBridge version
 - **Matter Fabrics** — paired controllers (Alexa, Apple Home, Google Home)
 - **Synchronized devices** — comparison between Jeedom devices and MatterBridge devices
 - **Matter / mDNS Discovery** — informational reminder, only verifiable from the controller side (IPv6 and multicast UDP 5353 must be allowed on the LAN)
@@ -123,7 +140,9 @@ From the console you can:
 - **Start / Stop** MatterBridge
 - **Install the plugin** matterbridge-jeebridge in MatterBridge
 - **Restart** MatterBridge after plugin installation
+- **Update the Docker image** (with confirmation before restarting the container)
 - **View logs** in real time for troubleshooting
+- **Sync state** — date and device count of the last Jeedom → MatterBridge synchronization
 
 ---
 
