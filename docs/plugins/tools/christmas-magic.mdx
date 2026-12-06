@@ -1,0 +1,271 @@
+---
+title: Collection Christmas Magic
+description: "Widgets et templates de commandes sur le thème de Noël — décoration animée pour vos designs Jeedom."
+---
+
+# Collection Christmas Magic
+
+La collection **Christmas Magic** regroupe des widgets d'équipement et des templates de commandes animés sur le thème de Noël.
+Ils sont conçus pour habiller vos designs Jeedom sans configuration complexe : choisissez un style, ajustez quelques paramètres, c'est tout.
+
+---
+
+## Templates de commandes
+
+Les templates de commandes s'appliquent à une **commande action ON/OFF**. L'animation change selon l'état de la commande (allumé / éteint).
+
+:::info Comment appliquer un template ?
+Dans la configuration d'une commande action → onglet **Affichage** → champ **Widget** → sélectionner le template dans la liste.
+:::
+
+---
+
+### Sapin animé — `Sapin_Anime`
+
+Un sapin de Noël avec boules scintillantes et étoile.
+Les boules s'allument et scintillent quand la commande est **ON**.
+
+| Paramètre | Valeurs | Description |
+|---|---|---|
+| `VitesseAnime` | ex: `0.5`, `1.5`, `2` | Vitesse du scintillement (secondes) |
+| `palette` | `multicolor` `warm` `redgold` `cool` | Couleur des boules |
+
+**Palettes :** multicolor (rouge/vert/or) · warm (blanc chaud) · redgold (rouge et or) · cool (bleu et blanc)
+
+---
+
+### Renne animé — `Renne_Anime`
+
+Un renne avec bois animés et lumières sur le harnais.
+Les lumières s'allument quand la commande est **ON**.
+
+| Paramètre | Valeurs | Description |
+|---|---|---|
+| `VitesseAnime` | ex: `0.5`, `1.5`, `2` | Vitesse de l'animation |
+| `palette` | `multicolor` `warm` `redgold` `cool` | Couleur des lumières |
+
+---
+
+### Renne lumineux — `Renne_Lumineux`
+
+Version enrichie du renne avec points lumineux sur tout le corps (corps, bois, pattes), halo et reflets.
+
+| Paramètre | Valeurs | Description |
+|---|---|---|
+| `VitesseAnime` | ex: `0.5`, `2`, `3` | Vitesse du scintillement |
+| `palette` | `multicolor` `warm` `redgold` `cool` | Couleur des lumières |
+
+---
+
+### Maison de Noël — `Maison_Noel`
+
+Une maison avec guirlande sur le toit et fenêtres illuminées.
+Les lumières et le halo s'allument quand la commande est **ON**.
+
+| Paramètre | Valeurs | Description |
+|---|---|---|
+| `VitesseAnime` | ex: `1`, `2`, `3` | Vitesse de l'animation |
+| `palette` | `cool` `warm` `or` `rouge` `nuit` | Couleur de la guirlande |
+
+**Palettes :** cool (cyan) · warm (blanc chaud) · or (doré) · rouge · nuit (violet)
+
+---
+
+### Guirlande de Noël — `Guirlande_Noel`
+
+Une guirlande en spirale avec ampoules animées.
+Les ampoules s'allument et s'animent quand la commande est **ON**.
+
+| Paramètre | Valeurs | Description |
+|---|---|---|
+| `VitesseAnime` | ex: `0.5`, `2`, `3` | Vitesse de l'animation |
+| `palette` | `xmas` `warm` `white` `cool` `nuit` | Couleur des ampoules |
+| `animation` | `chase` `blink` `breathe` `fixed` | Type d'animation |
+
+**Palettes :** xmas (multicolor) · warm (blanc chaud) · white (blanc pur) · cool (cyan) · nuit (violet)
+**Animations :** chase (défilement) · blink (clignotement) · breathe (respiration) · fixed (fixe)
+
+---
+
+## Widgets d'équipement
+
+Les widgets d'équipement s'appliquent à un **équipement Tools** de type *widget custom*.
+Ils sont purement décoratifs — aucune commande n'est requise.
+
+:::info Comment créer un widget décoratif ?
+Plugins → Tools → **+** → choisir le type de widget dans la liste → configurer les paramètres → sauvegarder.
+:::
+
+---
+
+### Bannière Père Noël — `banniere_noel`
+
+Le Père Noël et son traîneau traversent le widget de gauche à droite. Rennes animés, étoiles scintillantes, harnais lumineux.
+
+| Paramètre | Valeurs | Défaut | Description |
+|---|---|---|---|
+| `palette` | `classique` `or` `argent` `nuit` `cool` | `classique` | Couleurs des étoiles et harnais |
+| `flight` | ex: `10`, `20`, `40` | `20` | Durée de traversée (secondes) |
+| `gallop` | ex: `0.4`, `0.65`, `1` | `0.65` | Vitesse du galop des rennes |
+| `float` | ex: `1.5`, `2.8`, `5` | `2.8` | Durée de l'oscillation verticale |
+| `wave` | ex: `0.5`, `1.1`, `2` | `1.1` | Durée du salut du Père Noël |
+| `sparkle` | ex: `0.5`, `1.4`, `3` | `1.4` | Vitesse du scintillement des étoiles |
+| `transparent` | `oui` `non` | `oui` | Fond transparent |
+| `aleatoire` | `oui` `non` | `non` | Apparitions aléatoires |
+| `pause_min` | ex: `10`, `15`, `30` | `15` | Pause min entre apparitions (si aléatoire) |
+| `pause_max` | ex: `30`, `60`, `120` | `60` | Pause max entre apparitions (si aléatoire) |
+
+---
+
+### Bougie de Noël — `bougie_noel`
+
+Une bougie avec flamme vacillante et halo lumineux animé.
+
+| Paramètre | Valeurs | Défaut | Description |
+|---|---|---|---|
+| `palette` | `classique` `or` `argent` `rouge` `cool` | `classique` | Couleur de la flamme |
+| `vacillement` | ex: `0.5`, `0.8`, `1.5` | `0.8` | Vitesse du vacillement (secondes) |
+| `halo` | ex: `1`, `1.7`, `3` | `1.7` | Vitesse du halo lumineux |
+| `transparent` | `oui` `non` | `oui` | Fond transparent |
+| `orientation` | `center` `left` `right` | `center` | Position de la bougie |
+| `angle` | ex: `0`, `10`, `20` | `0` | Inclinaison en degrés |
+
+---
+
+### Cadeau de Noël — `cadeau_noel`
+
+Un cadeau avec couvercle qui s'ouvre, confettis et icône personnalisable.
+
+| Paramètre | Valeurs | Défaut | Description |
+|---|---|---|---|
+| `color` | `red` `green` `gold` `blue` `purple` | `red` | Couleur du cadeau |
+| `surprise` | texte libre | vide | Texte affiché à l'ouverture |
+| `icon` | ex: `fas fa-star` | `fas fa-star` | Icône FontAwesome à l'ouverture |
+| `confetti` | `oui` `non` | `oui` | Confettis à l'ouverture |
+| `reset` | ex: `0`, `5`, `10` | `0` | Délai avant refermeture auto (0 = jamais) |
+| `auto` | `oui` `non` | `non` | Ouverture automatique aléatoire |
+| `auto_min` | ex: `3`, `5`, `15` | `5` | Délai min entre ouvertures auto |
+| `auto_max` | ex: `10`, `15`, `30` | `15` | Délai max entre ouvertures auto |
+| `orientation` | `center` `left` `right` | `center` | Position du cadeau |
+| `angle` | ex: `0`, `10`, `20` | `0` | Inclinaison en degrés |
+
+---
+
+### Cloche de Noël — `cloche_noel`
+
+Une cloche dorée qui se balance avec étoiles scintillantes et reflets.
+
+| Paramètre | Valeurs | Défaut | Description |
+|---|---|---|---|
+| `palette` | `or` `argent` `rouge` `cool` | `or` | Couleur de la cloche |
+| `vitesse` | ex: `0.8`, `1.6`, `2.5` | `1.6` | Vitesse du balancement |
+| `etoiles` | `oui` `non` | `oui` | Étoiles scintillantes |
+| `reflets` | `oui` `non` | `oui` | Reflet lumineux sur la cloche |
+| `transparent` | `non` `oui` | `non` | Fond transparent |
+| `orientation` | `center` `left` `right` | `center` | Position de la cloche |
+| `angle` | ex: `0`, `10`, `20` | `0` | Inclinaison en degrés |
+
+---
+
+### Compte à rebours — `compte_rebours`
+
+Un compte à rebours animé vers Noël, le réveillon ou le Nouvel An.
+
+| Paramètre | Valeurs | Défaut | Description |
+|---|---|---|---|
+| `style` | `givre` `neige` `xmas` `cool` | `xmas` | Style visuel |
+| `cible` | `noel` `noel_veille` `nouvel_an` | `noel` | Date cible |
+| `transparent` | `non` `oui` | `non` | Fond transparent |
+
+**Cibles :** noel (25 déc. 00h00) · noel_veille (24 déc. 18h00) · nouvel_an (1er jan. 00h00)
+
+---
+
+### Couronne de l'Avent — `couronne_avent`
+
+Une couronne de l'Avent avec 4 bougies. Le nombre de bougies allumées suit automatiquement la semaine de l'Avent (ou est configurable manuellement).
+
+| Paramètre | Valeurs | Défaut | Description |
+|---|---|---|---|
+| `bougies` | `auto` `0` `1` `2` `3` `4` | `auto` | Nombre de bougies allumées |
+| `palette` | `traditionnel` `rouge` `blanc` `cool` | `traditionnel` | Palette de couleurs |
+
+**Palettes :** traditionnel (violet+rose) · rouge · blanc chaud · cool (bleu-cyan)
+
+---
+
+### Givre — `givre`
+
+Des cristaux de givre qui recouvrent le widget.
+
+| Paramètre | Valeurs | Défaut | Description |
+|---|---|---|---|
+| `density` | `light` `medium` `heavy` | `medium` | Densité des cristaux |
+| `palette` | `ice` `white` | `ice` | Couleur des cristaux |
+| `animation` | `shimmer` `still` | `shimmer` | Reflet scintillant ou statique |
+
+---
+
+### Guirlande lumineuse — `guirlande_lumineuse`
+
+Une guirlande lumineuse horizontale ou verticale avec ampoules personnalisables.
+
+| Paramètre | Valeurs | Défaut | Description |
+|---|---|---|---|
+| `orientation` | `horizontal` `vertical` | `horizontal` | Sens de la guirlande |
+| `shape` | `round` `oval` `star` `led` | `round` | Forme des ampoules |
+| `palette` | `xmas` `warm` `white` `cool` | `xmas` | Palette de couleurs |
+| `count` | `4` à `20` | `8` | Nombre d'ampoules |
+| `spacing` | `small` `medium` `large` | `medium` | Espacement entre ampoules |
+| `size` | `small` `medium` `large` | `medium` | Taille des ampoules |
+| `halo` | `none` `light` `medium` `strong` | `medium` | Intensité du halo |
+| `animation` | `chase` `blink` `breathe` `wave` `random` `fixed` | `chase` | Type d'animation |
+| `speed` | `slow` `normal` `fast` | `normal` | Vitesse |
+| `cable` | `wavy` `straight` `none` | `wavy` | Style du câble |
+
+---
+
+### Neige de Noël — `neige_noel`
+
+Des flocons de neige qui tombent en continu dans le widget.
+
+| Paramètre | Valeurs | Défaut | Description |
+|---|---|---|---|
+| `palette` | `blanc` `bleu` `cool` `xmas` `or` | `blanc` | Couleur des flocons |
+| `densite` | `legere` `normale` `dense` `blizzard` | `normale` | Nombre de flocons |
+| `vitesse` | ex: `0.5`, `1`, `2` | `1` | Multiplicateur de vitesse (0.5 = rapide, 2 = lent) |
+| `transparent` | `oui` `non` | `oui` | Fond transparent |
+
+---
+
+### Sucre d'orge — `sucre_orge`
+
+Un sucre d'orge animé avec rotation et effet brillant.
+
+| Paramètre | Valeurs | Défaut | Description |
+|---|---|---|---|
+| `palette` | `rouge` `vert` `bleu` `cool` `or` | `rouge` | Couleur du sucre d'orge |
+| `vitesse` | ex: `1`, `2.8`, `4` | `2.8` | Durée du cycle de rotation |
+| `amplitude` | ex: `8`, `12`, `20` | `12` | Amplitude de rotation (degrés) |
+| `epaisseur` | ex: `20`, `32`, `45` | `32` | Épaisseur du bâton (px) |
+| `brillant` | `oui` `non` | `oui` | Effet brillant |
+| `ombre` | `oui` `non` | `oui` | Ombre portée |
+| `transparent` | `non` `oui` | `non` | Fond transparent |
+| `orientation` | `center` `left` `right` | `center` | Position |
+| `angle` | ex: `0`, `10`, `20` | `0` | Inclinaison en degrés |
+
+---
+
+### Village de Noël — `village_noel`
+
+Un village enneigé avec maisons, cheminées fumantes, fenêtres illuminées et neige tombante.
+
+| Paramètre | Valeurs | Défaut | Description |
+|---|---|---|---|
+| `palette` | `nuit` `givre` `xmas` `warm` `cool` | `nuit` | Ambiance colorée |
+| `neige` | `non` `legere` `normale` `forte` | `normale` | Densité de la neige |
+| `fenetres` | `fixe` `aleatoire` | `aleatoire` | Allumage des fenêtres |
+| `fumee` | `oui` `non` | `oui` | Fumée des cheminées |
+| `transparent` | `non` `oui` | `non` | Fond transparent |
+
+**Palettes :** nuit (bleu nuit) · givre (bleu glacé) · xmas (rouge et or) · warm (ambre) · cool (néon cyan)
