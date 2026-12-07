@@ -10,13 +10,67 @@ Ils sont conçus pour habiller vos designs Jeedom sans configuration complexe : 
 
 ---
 
+## Widgets d'équipement interactifs
+
+### Maison de Noël — `christmas_house`
+
+Une maison de Noël SVG entièrement interactive avec **9 zones cliquables**, chacune liée à un équipement Jeedom. Cliquer sur une zone allume ou éteint l'équipement correspondant.
+
+**Zones disponibles :**
+
+| Zone | Description |
+|---|---|
+| `garland_eq` | Guirlande extérieure (câble sous la toiture) |
+| `fineGarland_eq` | Guirlande fine façade (ampoules sous le toit) |
+| `outsideTree_eq` | Sapin extérieur |
+| `insideTree_eq` | Sapin intérieur (rez-de-chaussée) |
+| `upperTree_eq` | Mini sapin (premier étage) — ignoré en mode plain-pied |
+| `wreath_eq` | Couronne de porte |
+| `roofStar_eq` | Étoile du toit |
+| `groundFloor_eq` | Lumière rez-de-chaussée |
+| `upperFloor_eq` | Lumière premier étage — ignorée en mode plain-pied |
+
+Chaque zone est optionnelle. Si aucun équipement n'est assigné, la zone est purement décorative.
+L'état ON/OFF est résolu automatiquement via le generic_type de l'équipement (`LIGHT_STATE`, `ENERGY_STATE`, etc.).
+
+| Paramètre | Valeurs | Défaut | Description |
+|---|---|---|---|
+| `garlandPalette` | `warm` `xmas` `cool` `blanc` `multi` | `warm` | Palette guirlande extérieure |
+| `fineGarlandPalette` | `warm` `xmas` `cool` `blanc` `multi` | `warm` | Palette guirlande fine façade |
+| `outsideTreePalette` | `warm` `xmas` `cool` `blanc` `multi` | `warm` | Palette sapin extérieur |
+| `insideTreePalette` | `warm` `xmas` `cool` `blanc` `multi` | `warm` | Palette sapin intérieur |
+| `upperTreePalette` | `warm` `xmas` `cool` `blanc` `multi` | `warm` | Palette mini sapin étage |
+| `wreathPalette` | `warm` `xmas` `cool` `blanc` `multi` | `warm` | Palette couronne de porte |
+| `roofStarPalette` | `warm` `xmas` `cool` `blanc` `multi` | `warm` | Palette étoile du toit |
+| `levels` | `1` `2` | `2` | Mode plain-pied (`1`) ou maison avec étage (`2`) |
+| `snow` | `oui` `non` | `oui` | Chute de neige animée |
+| `snowDensity` | ex: `30`, `85`, `200` | `85` | Densité des flocons (0–300) |
+| `snowSpeed` | ex: `0.5`, `1`, `2` | `1` | Vitesse des flocons |
+| `transparent` | `non` `oui` | `non` | Fond transparent |
+
+**Palettes :** warm (blanc chaud) · xmas (rouge et vert) · cool (bleu) · blanc (blanc pur) · multi (multicolore)
+
+---
+
 ## Templates de commandes
 
 Les templates de commandes s'appliquent à une **commande action ON/OFF**. L'animation change selon l'état de la commande (allumé / éteint).
 
-:::info Comment appliquer un template ?
-Dans la configuration d'une commande action → onglet **Affichage** → champ **Widget** → sélectionner le template dans la liste.
-:::
+### Sapin de Noël — `Sapin_Noel`
+
+Un sapin de Noël SVG détaillé avec fond, chute de neige, cadeaux et boules à relief 3D.
+Le sapin s'illumine et les boules scintillent quand la commande est **ON**.
+
+| Paramètre | Valeurs | Défaut | Description |
+|---|---|---|---|
+| `VitesseAnime` | ex: `0.5`, `1.5`, `3` | `1.5` | Vitesse de l'animation (secondes — 0.5 = rapide) |
+| `palette` | `xmas` `warm` `cool` `mono` | `xmas` | Couleur des lumières ON |
+| `feuillage` | `sapin` `vert` `bleu` `violet` `blanc` | `sapin` | Couleur du feuillage |
+| `effetBoules` | `relief` `mat` `metal` | `relief` | Rendu des boules |
+| `neige` | `1` `0` | `1` | Flocons de neige et sol enneigé |
+| `cadeaux` | `1` `0` | `1` | Cadeaux sous le sapin |
+
+**Palettes :** xmas (multicolore) · warm (blanc chaud) · cool (bleu-cyan) · mono (blanc pur)
 
 ---
 
@@ -87,9 +141,9 @@ Les ampoules s'allument et s'animent quand la commande est **ON**.
 
 ---
 
-## Widgets d'équipement
+## Widgets décoratifs
 
-Les widgets d'équipement s'appliquent à un **équipement Tools** de type *widget custom*.
+Les widgets décoratifs s'appliquent à un **équipement Tools** de type *widget custom*.
 Ils sont purement décoratifs — aucune commande n'est requise.
 
 :::info Comment créer un widget décoratif ?
