@@ -194,6 +194,10 @@ Le widget affiche l'échéance suivie et son état. Une échéance passée non v
 
 La validation acquitte l'occurrence affichée et empêche ses alertes restantes. L'équipement recherche ensuite automatiquement une occurrence future correspondante.
 
+:::note
+Valider un rappel peut afficher l'occurrence suivante. Les actions de début, de fin et différées de cet événement restent programmées et s'exécutent indépendamment du mode Rappel.
+:::
+
 Le bouton **Snooze** reporte manuellement l'occurrence affichée du délai configuré. À l'expiration du délai, il exécute les actions de l'alerte **À l'échéance** : cette alerte doit donc être activée et comporter des actions. Les créneaux automatiques tombant pendant le report sont ignorés pour éviter un double envoi. Le report vise uniquement l'occurrence affichée ; les autres occurrences ne sont pas mises en pause.
 
 La commande d'information **Prochaine échéance** expose un timestamp Unix en secondes. **État rappel** utilise les valeurs suivantes :
