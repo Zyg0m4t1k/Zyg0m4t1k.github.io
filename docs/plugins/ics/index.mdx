@@ -166,7 +166,23 @@ Dans un agenda domotique, un rappel sert à suivre une échéance jusqu'à ce qu
 - un snooze permet de redemander plus tard ;
 - la validation arrête les rappels de cette occurrence.
 
-C'est utile pour les tâches qui demandent une intervention humaine : entretien, poubelles, contrôle d'un appareil ou démarche administrative, mais aussi pour les prises de médicaments, les renouvellements (assurance, contrôle technique, abonnement, passeport), l'arrosage des plantes, la vérification périodique d'équipements (filtre VMC, test détecteur fumée) ou le suivi d'une livraison jusqu'à confirmation de réception.
+C'est utile pour les tâches qui demandent une intervention humaine entre ou avant le début ou la fin de l'événement.
+:::
+
+:::warning IMPORTANT
+Valider un rappel peut afficher l'occurrence suivante. Les actions de début, de fin et différées de cet événement restent programmées et s'exécutent indépendamment du mode Rappel.
+:::
+
+:::note Exemple — sortir les poubelles
+
+Un événement récurrent chaque mardi de 18 h à 20 h :
+
+- À **18 h**, l'action de début allume un voyant près de la porte et envoie une notification pour sortir les bacs.
+- Si la tâche tarde, le snooze répète la notification.
+- Une fois les bacs sortis, tu **valides le rappel** : les notifications s'arrêtent et le widget affiche la prochaine collecte.
+- À **20 h**, l'action de fin éteint le voyant — même si le rappel a été validé plus tôt.
+
+Dans cet exemple, le voyant reste allumé jusqu'à 20 h quelle que soit l'heure de validation. Si tu veux l'éteindre dès la validation, il faudrait prévoir une action dédiée : le mode Rappel ne le fait pas automatiquement.
 :::
 
 Le mode Rappel s'active sur un équipement de type **Événement** lié à un calendrier. Il suit les occurrences correspondant aux critères de l'équipement et affiche leur prochaine échéance dans un widget dédié.
@@ -193,21 +209,6 @@ Si l'équipement est configuré pour exclure les jours fériés, cette exclusion
 Le widget affiche l'échéance suivie et son état. Une échéance passée non validée reste affichée comme **échue** jusqu'à sa validation, y compris lorsqu'elle provient de la recherche élargie.
 
 La validation acquitte l'occurrence affichée et empêche ses alertes restantes. L'équipement recherche ensuite automatiquement une occurrence future correspondante.
-
-:::note
-Valider un rappel peut afficher l'occurrence suivante. Les actions de début, de fin et différées de cet événement restent programmées et s'exécutent indépendamment du mode Rappel.
-:::
-
-**Exemple — sortir les poubelles**
-
-Un événement récurrent chaque mardi de 18 h à 20 h :
-
-- À **18 h**, l'action de début allume un voyant près de la porte et envoie une notification pour sortir les bacs.
-- Si la tâche tarde, le snooze répète la notification.
-- Une fois les bacs sortis, tu **valides le rappel** : les notifications s'arrêtent et le widget affiche la prochaine collecte.
-- À **20 h**, l'action de fin éteint le voyant — même si le rappel a été validé plus tôt.
-
-Dans cet exemple, le voyant reste allumé jusqu'à 20 h quelle que soit l'heure de validation. Si tu veux l'éteindre dès la validation, il faudrait prévoir une action dédiée : le mode Rappel ne le fait pas automatiquement.
 
 Le bouton **Snooze** reporte manuellement l'occurrence affichée du délai configuré. À l'expiration du délai, il exécute les actions de l'alerte **À l'échéance** : cette alerte doit donc être activée et comporter des actions. Les créneaux automatiques tombant pendant le report sont ignorés pour éviter un double envoi. Le report vise uniquement l'occurrence affichée ; les autres occurrences ne sont pas mises en pause.
 

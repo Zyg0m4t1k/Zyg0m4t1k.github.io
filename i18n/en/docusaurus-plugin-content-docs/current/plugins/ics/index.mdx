@@ -148,6 +148,78 @@ The plugin can match events via:
 
 ---
 
+## 🔔 Reminder mode
+
+:::info What is Reminder mode for?
+In a home automation calendar, a reminder is used to track a deadline until someone confirms they have handled it:
+
+- the calendar shows the scheduled date;
+- a notification can go out 7 days before, then on the day itself;
+- the widget keeps the deadline visible if it passes without validation;
+- a snooze lets you be reminded again later;
+- validation stops the reminders for that occurrence.
+
+It is useful for tasks that require human intervention between or before the start or end of the event.
+:::
+
+:::warning IMPORTANT
+Validating a reminder may display the next occurrence. The start, end and deferred actions of that event remain scheduled and run independently of Reminder mode.
+:::
+
+:::note Example — taking out the bins
+
+A recurring event every Tuesday from 6 PM to 8 PM:
+
+- At **6 PM**, the start action turns on an indicator light near the door and sends a notification to take out the bins.
+- If the task is delayed, the snooze repeats the notification.
+- Once the bins are out, you **validate the reminder**: notifications stop and the widget shows the next collection.
+- At **8 PM**, the end action turns off the indicator light — even if the reminder was validated earlier.
+
+In this example, the light stays on until 8 PM regardless of when you validate. If you want to turn it off at validation time, you would need a dedicated action: Reminder mode does not do this automatically.
+:::
+
+Reminder mode is activated on an **Event** type device linked to a calendar. It tracks occurrences matching the device criteria and displays their next deadline in a dedicated widget.
+
+### Configuration
+
+Four alerts can be enabled independently: **D−7**, **D−1**, **H−1** and **At deadline**. Each alert has its own list of actions. A checked alert with no action produces no notification: at least one action must be assigned (notification, journal entry, etc.).
+
+**All-day** events (`allDay`) are supported like any other. Since they have no precise start time, the plugin uses the **trigger time** configured on the device (**07:00 by default**) to calculate the deadline and alerts.
+
+### Alerts and repetitions
+
+- **D−7, D−1 and H−1** each execute their own actions **once** per occurrence.
+- **At deadline** executes its actions at the event time. If **automatic snooze** is enabled, these actions can then be repeated according to the configured interval and maximum count. The maximum count corresponds to repetitions **after** the initial send.
+- Automatic snooze does **not** repeat D−7, D−1 or H−1 actions.
+- Processing depends on the plugin cron: an alert fires if the cron runs within **five minutes** of the scheduled time. Beyond that, the slot is considered missed.
+
+:::note
+If the device is configured to exclude public holidays, this exclusion may prevent actions from running.
+:::
+
+### Widget, validation and snooze
+
+The widget displays the tracked deadline and its status. A past unvalidated deadline remains displayed as **overdue** until validated, including when it comes from the extended search.
+
+Validation acknowledges the displayed occurrence and prevents its remaining alerts. The device then automatically searches for a future matching occurrence.
+
+The **Snooze** button manually defers the displayed occurrence by the configured delay. When the delay expires, it executes the **At deadline** alert actions: this alert must therefore be enabled and have actions. Automatic slots falling during the deferral are ignored to avoid double-sending. The deferral targets only the displayed occurrence; other occurrences are not paused.
+
+The **Next deadline** info command exposes a Unix timestamp in seconds. **Reminder status** uses the following values:
+
+| Value | Meaning |
+|---|---|
+| `0` | Inactive or no deadline |
+| `1` | Active — next deadline known |
+| `2` | Validated |
+| `3` | Overdue — past deadline not validated |
+
+After validation, the status may immediately return to `1` if a next occurrence is found.
+
+When the usual data contains no next occurrence, the plugin performs an **extended search up to 365 days**. A confirmed empty result is displayed differently from a momentarily unavailable deadline.
+
+---
+
 ## 🧱 Widgets
 
 :::info
