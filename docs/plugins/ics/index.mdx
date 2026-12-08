@@ -198,6 +198,17 @@ La validation acquitte l'occurrence affichée et empêche ses alertes restantes.
 Valider un rappel peut afficher l'occurrence suivante. Les actions de début, de fin et différées de cet événement restent programmées et s'exécutent indépendamment du mode Rappel.
 :::
 
+**Exemple — sortir les poubelles**
+
+Un événement récurrent chaque mardi de 18 h à 20 h :
+
+- À **18 h**, l'action de début allume un voyant près de la porte et envoie une notification pour sortir les bacs.
+- Si la tâche tarde, le snooze répète la notification.
+- Une fois les bacs sortis, tu **valides le rappel** : les notifications s'arrêtent et le widget affiche la prochaine collecte.
+- À **20 h**, l'action de fin éteint le voyant — même si le rappel a été validé plus tôt.
+
+Dans cet exemple, le voyant reste allumé jusqu'à 20 h quelle que soit l'heure de validation. Si tu veux l'éteindre dès la validation, il faudrait prévoir une action dédiée : le mode Rappel ne le fait pas automatiquement.
+
 Le bouton **Snooze** reporte manuellement l'occurrence affichée du délai configuré. À l'expiration du délai, il exécute les actions de l'alerte **À l'échéance** : cette alerte doit donc être activée et comporter des actions. Les créneaux automatiques tombant pendant le report sont ignorés pour éviter un double envoi. Le report vise uniquement l'occurrence affichée ; les autres occurrences ne sont pas mises en pause.
 
 La commande d'information **Prochaine échéance** expose un timestamp Unix en secondes. **État rappel** utilise les valeurs suivantes :
