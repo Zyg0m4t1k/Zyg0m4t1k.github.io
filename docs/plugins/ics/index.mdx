@@ -155,6 +155,62 @@ Le plugin peut matcher des événements via :
 
 ---
 
+## 🔔 Mode Rappel
+
+:::info À quoi sert le mode Rappel ?
+Dans un agenda domotique, un rappel sert à suivre une échéance jusqu'à ce qu'une personne confirme qu'elle l'a traitée :
+
+- l'agenda indique la date prévue ;
+- une notification peut partir J−7, puis le jour même ;
+- le widget conserve l'échéance si elle est passée sans validation ;
+- un snooze permet de redemander plus tard ;
+- la validation arrête les rappels de cette occurrence.
+
+C'est utile pour les tâches qui demandent une intervention humaine : entretien, poubelles, contrôle d'un appareil ou démarche administrative, mais aussi pour les prises de médicaments, les renouvellements (assurance, contrôle technique, abonnement, passeport), l'arrosage des plantes, la vérification périodique d'équipements (filtre VMC, test détecteur fumée) ou le suivi d'une livraison jusqu'à confirmation de réception.
+:::
+
+Le mode Rappel s'active sur un équipement de type **Événement** lié à un calendrier. Il suit les occurrences correspondant aux critères de l'équipement et affiche leur prochaine échéance dans un widget dédié.
+
+### Configuration
+
+Quatre alertes peuvent être activées indépendamment : **J−7**, **J−1**, **H−1** et **À l'échéance**. Chaque alerte dispose de sa propre liste d'actions. Une alerte cochée sans action ne produit pas de notification : il faut lui associer au moins une action (notification, écriture dans un journal, etc.).
+
+Les événements **toute la journée** (`allDay`) sont pris en charge comme les autres. Comme ils n'ont pas d'heure de début précise, le plugin utilise l'**heure de déclenchement** configurée sur l'équipement (**07:00 par défaut**) pour calculer l'échéance et les alertes.
+
+### Alertes et répétitions
+
+- **J−7, J−1 et H−1** exécutent chacune leurs propres actions **une fois** par occurrence.
+- **À l'échéance** exécute ses actions à l'heure de l'événement. Si le **snooze automatique** est activé, ces actions peuvent ensuite être répétées selon l'intervalle et le nombre maximum configurés. Le nombre maximum correspond aux répétitions **après** l'envoi initial.
+- Le snooze automatique ne répète **pas** les actions J−7, J−1 ou H−1.
+- Le traitement dépend du cron du plugin : une alerte est exécutée si le cron passe dans les **cinq minutes** suivant son heure prévue. Au-delà, ce créneau est considéré comme manqué.
+
+:::note
+Si l'équipement est configuré pour exclure les jours fériés, cette exclusion peut empêcher l'exécution des actions.
+:::
+
+### Widget, validation et report
+
+Le widget affiche l'échéance suivie et son état. Une échéance passée non validée reste affichée comme **échue** jusqu'à sa validation, y compris lorsqu'elle provient de la recherche élargie.
+
+La validation acquitte l'occurrence affichée et empêche ses alertes restantes. L'équipement recherche ensuite automatiquement une occurrence future correspondante.
+
+Le bouton **Snooze** reporte manuellement l'occurrence affichée du délai configuré. À l'expiration du délai, il exécute les actions de l'alerte **À l'échéance** : cette alerte doit donc être activée et comporter des actions. Les créneaux automatiques tombant pendant le report sont ignorés pour éviter un double envoi. Le report vise uniquement l'occurrence affichée ; les autres occurrences ne sont pas mises en pause.
+
+La commande d'information **Prochaine échéance** expose un timestamp Unix en secondes. **État rappel** utilise les valeurs suivantes :
+
+| Valeur | Signification |
+|---|---|
+| `0` | Inactif ou aucune échéance |
+| `1` | Actif — prochaine échéance connue |
+| `2` | Validé |
+| `3` | Échu — échéance passée non validée |
+
+Après validation, l'état peut revenir immédiatement à `1` si une occurrence suivante est trouvée.
+
+Lorsque les données habituelles ne contiennent pas de prochaine occurrence, le plugin effectue une **recherche élargie jusqu'à 365 jours**. Un résultat vide confirmé est affiché différemment d'une échéance momentanément indisponible.
+
+---
+
 ## 🧱 Les widgets
 
 :::info

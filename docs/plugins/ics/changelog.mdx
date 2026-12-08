@@ -10,7 +10,21 @@ Ce fichier liste les évolutions, corrections et améliorations du plugin **Cale
 
 ---
 
+## 2026-12-08 (beta)
+
+### Corrections
+- **Mode Rappel — snooze automatique** : les répétitions automatiques ne s'appliquent désormais qu'à l'alerte À l'échéance. Les alertes J−7, J−1 et H−1 tirent une seule fois par occurrence.
+- **Mode Rappel — échéance échue depuis la recherche élargie** : une occurrence issue de la recherche élargie (Couche B) passée sans validation reste affichée comme échue jusqu'à validation explicite, comme pour les occurrences courantes.
+- **Mode Rappel — prochaine alerte affichée** : la prochaine répétition indiquée dans le widget est calculée comme le minimum de tous les créneaux encore actifs, évitant qu'un créneau épuisé efface la valeur d'un autre encore en attente.
+- **Mode Rappel — validations multiples** : la recherche de prochaine occurrence après validation consulte désormais l'historique complet des acquittements, et non uniquement le dernier.
+
+---
+
 ## 2026-11-29 (beta)
+
+### Nouveautés
+- **Système de rappels multi-offsets** sur les équipements de type événement : configuration de plusieurs alertes (J-7, J-1, H-1, à l'heure, ou délai personnalisé), chacune avec ses propres actions Jeedom et un snooze indépendant (N répétitions espacées de X minutes). Fenêtre de rattrapage de 5 min après l'heure prévue. Identification stable de chaque alerte par `id` unique.
+- **Mode Rappel** (`rappel_mode`) : nouveau widget `rappelCal` pour les équipements événement affichant la prochaine échéance connue (jusqu'à 365 jours). Commande info `rappel_next_ts` (timestamp en secondes) consultable en scénario. Deux couches de cache distinctes (couche A depuis la fenêtre courante, couche B recherche élargie 6h) garantissent l'affichage de la prochaine occurrence même hors fenêtre normale.
 
 ### Corrections
 - **Widget Mini-Cal** : les événements sur plusieurs jours apparaissent désormais sur chaque jour couvert (et non uniquement le premier). Pour les événements "toute la journée", la date de fin (exclusive dans le format ICS) est correctement ajustée.
