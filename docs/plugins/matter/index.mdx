@@ -336,14 +336,25 @@ Contient les informations générales et les métadonnées Matter (en lecture se
 
 ### Section Debug
 
-L'onglet Équipement contient une section **Debug** avec deux boutons :
+L'onglet Équipement contient une section **Debug** avec plusieurs boutons :
 
 | Bouton | Description |
 |--------|-------------|
 | **Infos avancées du nœud** | Affiche une vue structurée des clusters, attributs et endpoints du nœud Matter |
 | **Dump node brut** | Récupère et affiche la structure JSON complète du nœud Matter (clusters, attributs, endpoints) |
+| **Changer le Node ID** | Rattache l'équipement à un nouveau Node ID Matter (voir ci-dessous) |
 
 La modal **Infos avancées** présente les données de façon lisible par cluster et endpoint. Le **Dump node brut** affiche le JSON complet avec un bouton **Copier** pour faciliter le partage lors d'un ticket de support.
+
+#### Recommissionnement — Changer le Node ID
+
+Quand un appareil est recommissionné (reset usine, migration, etc.), Matter Server lui attribue un nouveau Node ID. L'équipement Jeedom existant ne fonctionne plus car il pointe vers l'ancien ID.
+
+Le bouton **Changer le Node ID** permet de rattacher l'équipement à son nouveau Node ID **sans rien perdre** : commandes, scénarios, historiques et configurations sont conservés.
+
+1. Récupérez le nouveau Node ID depuis la **Page Santé** (colonne Node ID) ou les logs
+2. Ouvrez la fiche de l'ancien équipement → section **Debug**
+3. Cliquez **Changer le Node ID**, saisissez le nouveau Node ID et confirmez
 
 :::tip Firmware
 La version firmware et les éventuelles mises à jour OTA disponibles sont visibles dans la **Page Santé** (tableau centralisé de tous les équipements).
