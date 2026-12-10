@@ -4,6 +4,15 @@ hide_title: true
 sidebar_position: 99
 ---
 
+## 2026-12-10 — v2.14
+
+### Corrections
+- **Pont Matter (bridge)** : si la synchronisation d'un appareil enfant échoue, les autres appareils continuent d'être synchronisés. L'erreur est affichée en rouge dans la fiche de l'équipement concerné et disparaît automatiquement après une synchronisation réussie.
+- **OTBR / Thread** : le watchdog détecte maintenant si socat s'est arrêté (ex : redémarrage Jeedom) et recrée automatiquement le conteneur avec restauration du dataset Thread. Évite la boucle de redémarrages infinis avec un PTY mort.
+
+### Interface
+- **OTBR** : nouveau champ "Port web OTBR" dans la configuration avancée. Permet de déplacer l'interface web du conteneur (port 8080 par défaut) pour éviter les conflits avec d'autres services (ex : Zigbee2MQTT).
+
 ## 2026-12-09 — v2.13
 
 ### Interface
