@@ -4,6 +4,20 @@ hide_title: true
 sidebar_position: 99
 ---
 
+## 2026-12-20 — v2.15
+
+### Dépendances
+- **matter-server** mis à jour vers 1.6.2 (matter.js 0.18.2)
+
+## 2026-12-11 — v2.15
+
+### Nouveautés
+- **Pont Matter (bridge)** : nouveau bouton **Synchroniser le pont** dans la fiche de l'équipement parent. Recrée tous les équipements enfants manquants et met à jour leurs commandes sans toucher aux scénarios existants.
+
+### Corrections
+- **Pont Matter (bridge)** : correction d'une erreur MySQL lors de la synchronisation quand deux clusters différents génèrent une commande de même nom (ex : "Énergie" sur les appareils Wiser avec clusters ElectricalEnergyMeasurement et EveEnergy simultanément présents).
+- **Pont Matter (bridge)** : les équipements enfants ne déclenchent plus de tentative `get_node` inutile à chaque sauvegarde — les warnings "Appareil absent du pont" disparaissent des logs.
+
 ## 2026-12-10 — v2.14
 
 ### Corrections
