@@ -1,0 +1,312 @@
+---
+title: "Widgets"
+description: "Catalogue des widgets myHome Design : résumés, batteries, timeline, météo, zones, contrôles avancés et plus encore."
+---
+
+# Widgets
+
+Les **widgets** sont des équipements myHome autonomes qui ne sont pas des cartes d'équipements. Ils affichent des informations synthétiques, des résumés, ou des contrôles avancés. Chaque widget se crée depuis **Plugins → Programmation → myHome Design → Widgets**.
+
+Une fois créé, le widget peut être ajouté à une page via **Palette → Widgets** ou depuis l'**Édition**.
+
+---
+
+## Résumés
+
+### Résumé global (`global_summary`)
+
+Vue synthétique de l'ensemble du domicile, regroupée par famille de types génériques. Affiche des compteurs par catégorie : lumières allumées, ouvertures, mouvements, sécurité, température, humidité, puissance…
+
+**Paramètres clés :** thème, familles à afficher, ordre des familles, titre, couleur d'accent.
+
+---
+
+### Résumé de pièce (`room_summary`)
+
+Affiche une synthèse d'un ou plusieurs objets Jeedom : nombre de lumières allumées, volets ouverts, température moyenne, alertes actives…
+
+**Paramètres clés :** objets cibles, types à afficher, titre, icône, couleur d'accent.
+
+---
+
+### Aperçu global (`overview_core`)
+
+Vue d'ensemble de tous les objets Jeedom dans une grille compacte. Affiche l'état agrégé de chaque pièce.
+
+**Paramètres clés :** mode (compact / détaillé), objet racine, masquer les pièces vides.
+
+---
+
+### Résumé multi-pièces (`allinone_card`)
+
+Carte regroupant plusieurs familles d'équipements sur une vue unique, navigable par onglets.
+
+**Paramètres clés :** familles incluses, liste d'objets, titre.
+
+---
+
+## Batteries
+
+### Batteries globales (`battery`)
+
+Tableau de bord des batteries de tous les équipements Jeedom. Affiche le niveau, l'état (OK / faible / critique) et met en valeur les équipements à surveiller.
+
+**Paramètres clés :** thème.
+
+---
+
+### Batteries compact (`battery_mini`)
+
+Version condensée du tableau de bord batteries, adaptée aux espaces réduits.
+
+**Paramètres clés :** thème, seuils faible / critique, icône, couleur des indicateurs.
+
+---
+
+### Résumé batteries (`summary_battery`)
+
+Affichage agrégé des états de batterie sous forme de compteurs (OK / faible / critique / inconnu).
+
+**Paramètres clés :** thème, seuils faible / critique, icône, couleur des indicateurs.
+
+---
+
+## Timeline et logs
+
+### Timeline (`timeline`)
+
+Chronologie des événements de la timeline Jeedom. Affiche les actions déclenchées, les changements d'état et les alertes dans l'ordre chronologique.
+
+**Paramètres clés :** thème, dossier, nombre d'entrées, mode compact, métadonnées, heure courante, espacement temporel.
+
+---
+
+### Timeline native (`timeline_myhomedesign`)
+
+Variante moderne de la timeline, basée directement sur la timeline core Jeedom. Rendu plus compact et proche de la présentation officielle Jeedom, avec espacement temporel.
+
+**Paramètres clés :** dossier, nombre d'entrées (max 100), titre, couleur d'accent, mode compact, afficher les métadonnées (type / groupe / plugin), marqueur maintenant, espacement temporel.
+
+---
+
+### Log Monitor (`log_monitor`)
+
+Affichage en temps réel du contenu d'un fichier de log Jeedom. Mise à jour automatique.
+
+**Paramètres clés :** couleur d'accent, label.
+
+---
+
+## Météo et horloge
+
+### Horloge et météo (`weather_clock_card`)
+
+Carte combinant une horloge analogique ou numérique et les prévisions météo d'un équipement Jeedom compatible.
+
+**Paramètres clés :** thème, format horloge (12h/24h), nombre de jours de prévision, afficher humidité, afficher lever/coucher soleil, échelle.
+
+---
+
+### Météo générique (`weather_card`)
+
+Carte météo connectée à un équipement Jeedom fournissant des données météorologiques. Affiche température, prévisions, icônes météo.
+
+**Paramètres clés :** couleur d'accent, titre, afficher soleil, afficher prévisions, en-tête.
+
+---
+
+### Météo SwissMétéo (`swissmeteo_card`)
+
+Carte météo dédiée au plugin SwissMétéo. Affiche les prévisions illustrées, la température et les conditions.
+
+**Prérequis :** plugin SwissMétéo installé et configuré.
+
+**Équipement source requis** (`swissmeteo_eq_id`).
+
+---
+
+### Station Météo (`station_meteo_card`)
+
+Carte météo complète avec 13 commandes proxy configurables : température, min/max, humidité, vitesse du vent, rafales, pression, pluie, nébulosité, ensoleillement, lever/coucher du soleil et condition météo. L'arc solaire affiche la progression du soleil entre lever et coucher.
+
+Compatible avec les plugins **weather** et **swissmeteo**. Lors de la sélection de l'équipement source, les commandes sont auto-remplies par correspondance de types génériques. Chaque commande peut ensuite être modifiée manuellement dans la table des commandes.
+
+**Paramètres clés :** équipement source (`eq_id`), titre, couleur d'accent, afficher l'en-tête, afficher la barre éphéméride, fond transparent, thème.
+
+---
+
+## Contrôles avancés
+
+### Ampoule RGB (`bulb_rgb`)
+
+Contrôle complet d'une ampoule couleur : roue chromatique, luminosité, température de couleur, palettes de couleurs prédéfinies.
+
+**Paramètres clés :** thème, afficher la palette, afficher le slider luminosité, afficher la température couleur, couleurs favorites, plage température couleur (Mired).
+
+**Équipement source requis** (`bulb_rgb_eq_id`).
+
+---
+
+### Interrupteur intelligent (`switch_smart`)
+
+Interrupteur avec suivi de consommation. Affiche l'état on/off et la puissance en temps réel.
+
+**Paramètres clés :** thème, couleur bouton, puissance min/max.
+
+**Équipement source requis** (`switch_smart_eq_id`).
+
+---
+
+### Prise intelligente (`outlet_smart`)
+
+Prise avec indicateur de consommation. Visualisation de la puissance actuelle et état on/off.
+
+**Paramètres clés :** thème, puissance maximale.
+
+**Équipement source requis** (`outlet_smart_eq_id`).
+
+---
+
+### Volet néon (`shutter_neon`)
+
+Volet avec rendu SVG animé style néon. Boutons montée/descente/stop et slider de position.
+
+**Paramètres clés :** thème, couleur thème, couleur vitre, couleur cadre.
+
+**Équipement source requis** (`shutter_neon_eq_id`).
+
+---
+
+### Sonde thermostat (`sonde_thermo`)
+
+Affichage combiné température + humidité + batterie dans un rendu graphique dédié.
+
+**Paramètres clés :** thème, plage température (min/max), seuils froid/chaud, plage humidité, seuils batterie.
+
+**Équipement source requis** (`sonde_thermo_eq_id`).
+
+---
+
+### Thermostat cadran (`thermostat_dial`)
+
+Cadran SVG 240° avec arc de progression gradient (bleu → vert → orange → rouge), flamme animée quand le chauffage est actif, et boutons de mode dynamiques générés depuis la configuration de la commande `THERMOSTAT_SET_MODE`.
+
+Le réglage de la consigne se fait par steppers (+/−) et par un slider optionnel. Les bornes du cadran sont automatiquement lues depuis la commande de consigne, ou réglables manuellement via `sp_min` / `sp_max`. Deux cartes d'information affichent la température actuelle et la consigne.
+
+L'en-tête est personnalisable : titre (vide = nom de l'équipement, `none` pour masquer), icône FontAwesome ou image, masquable entièrement via `show_header`.
+
+Les commandes sont résolues par types génériques sur l'équipement source : `THERMOSTAT_TEMPERATURE`, `THERMOSTAT_SETPOINT`, `THERMOSTAT_STATE`, `THERMOSTAT_MODE`, `THERMOSTAT_SET_SETPOINT`, `THERMOSTAT_SET_MODE`.
+
+**Paramètres clés :** équipement source (`eq_id`), titre, icône, image, afficher l'en-tête, bornes cadran (`sp_min`, `sp_max`), afficher le slider, couleur d'accent, thème, fond transparent.
+
+---
+
+## Zones et décoration
+
+### Zone myHome (`myhome_zone`)
+
+Zone d'interface structurante : conteneur visuel pour grouper des éléments d'une page. Supports les modes plein, contour, dégradé.
+
+**Paramètres clés :** thème, mode, orientation, label, couleur.
+
+---
+
+### Zone décorative (`decor_zone`)
+
+Variante de la zone myHome orientée décoration, avec options de bordure personnalisables.
+
+**Paramètres clés :** thème, mode, orientation, label, style de bordure.
+
+---
+
+### Zone couleur (`color_zone`)
+
+Bloc de couleur unie ou semi-transparente pour habiller une partie du canvas. Pas d'équipement source.
+
+**Paramètres clés :** thème, couleur, opacité, rayon, flou.
+
+---
+
+### Zone modale (`modal_zone`)
+
+Bouton ouvrant une fenêtre personnalisable aux couleurs du projet. La fenêtre s'affiche par-dessus le Design avec un voile d'arrière-plan réglable. La taille de la fenêtre, l'opacité du fond et du voile sont configurables.
+
+**Paramètres clés :** label du bouton, icône, image, titre de la fenêtre, largeur et hauteur (en pixels), thème, couleur d'accent, opacité de la fenêtre, opacité du voile, fond transparent (bouton et fenêtre).
+
+---
+
+### Zone tiroir (`drawer_zone`)
+
+Zone transparente avec un bouton ouvrant un tiroir coulissant. Le tiroir peut s'ouvrir vers la droite, la gauche, le haut ou le bas. Ses dimensions et son opacité sont indépendants de la zone parente. Le bouton peut être centré horizontalement dans la zone.
+
+Le tiroir utilise l'API native `popover` pour l'affichage et le masquage. Il reste au-dessus du Design sans voile d'arrière-plan.
+
+**Paramètres clés :** direction d'ouverture (`right`, `left`, `top`, `bottom`), centrer le bouton, largeur et hauteur du tiroir (`auto` = suit la zone), fond transparent du tiroir, opacité du fond (0–100), thème.
+
+---
+
+## Monitoring et notifications
+
+### Serveur (`server_card`)
+
+Monitoring du serveur Jeedom : CPU, mémoire, disque, réseau. Mise à jour périodique.
+
+**Paramètres clés :** équipement source, sections affichées, couleur d'accent, titre, icône.
+
+---
+
+### Notifications (`notif_card`)
+
+Affichage d'alertes et notifications Jeedom. Supporte le filtrage par type.
+
+**Paramètres clés :** sections affichées, titre, icône, couleur d'accent, en-tête.
+
+---
+
+## Cartes polyvalentes
+
+### Universel (`universal_card`)
+
+Carte flexible adaptée à tout équipement. Affiche les commandes info et action configurées manuellement.
+
+**Paramètres clés :** mode, taille, équipement source, titre, icône.
+
+---
+
+### Horizontal personnalisé (`custom_horizontal_widget`)
+
+Carte de format horizontal avec commandes configurables. Adaptée aux affichages en ligne.
+
+**Paramètres clés :** mode, équipement source, icône, titre, sous-titre.
+
+---
+
+### Statut (`status_card`)
+
+Affiche l'état d'une commande info avec libellés on/off et icône personnalisable.
+
+**Paramètres clés :** mode, icône, couleur d'accent, libellé actif, libellé inactif.
+
+---
+
+### Scénario (`scenario_card`)
+
+Carte de déclenchement de scénario Jeedom avec retour d'état.
+
+**Paramètres clés :** taille, titre, icône, thème, couleur d'accent.
+
+---
+
+## Texte
+
+### Widget Texte (`text_widget`)
+
+Bloc de texte ou HTML standalone thémé. Permet d'afficher un titre, un label, une annotation ou tout contenu HTML dans une page MyHome, indépendamment de tout équipement.
+
+**Paramètres clés :** contenu (texte ou HTML), alignement, taille de police, graisse, couleur du texte, fond (aucun / couleur / thème), padding, opacité, cadre (auto / card / none), thème.
+
+---
+
+## Thème accent
+
+Tous les widgets respectent la variable CSS `--mh-accent` définie par le thème du projet. Les widgets qui exposent un paramètre **couleur d'accent** permettent de surcharger cette couleur individuellement.

@@ -1,0 +1,116 @@
+---
+title: "Onglet Édition"
+description: "Éditeur visuel myHome : prévisualiser une page, aligner des éléments, ajuster leurs positions et modifier leur CSS."
+---
+
+# Onglet Édition
+
+L'onglet **Édition** est l'éditeur visuel intégré de myHome. Il affiche un rendu en temps réel d'une page et permet de déplacer, redimensionner, aligner et personnaliser visuellement les éléments sans quitter la configuration du projet.
+
+---
+
+## Sélectionner une page
+
+Choisissez la page dans le sélecteur **Page** de la barre d’outils. L’Édition charge le Design Jeedom associé. Après avoir changé le thème et cliqué sur **Appliquer**, revenez dans **Édition** pour actualiser le rendu. La page sélectionnée et les retouches en cours sont conservées.
+
+Si le menu de la page est réglé sur **Repliable**, l’icône ☰ indique sa position dans l’Édition. Pour ouvrir le menu, passez au Design en consultation.
+
+---
+
+## Zoom
+
+Choisissez le niveau de zoom dans le sélecteur **Zoom** :
+
+| Valeur | Description |
+|---|---|
+| **Adapter** | Ajuste automatiquement le zoom pour que le canvas tienne dans l'espace disponible |
+| **50 %** | Demi-taille — utile pour les grands canvas |
+| **75 %** | Trois quarts |
+| **100 %** | Taille réelle |
+| **150 %** | Agrandissement — utile pour affiner les petits éléments |
+
+---
+
+## Sélectionner un élément
+
+Cliquez sur une tuile dans le canvas ou sélectionnez-la dans la liste **Éléments de la page**. La liste permet de sélectionner une tuile recouverte par une autre.
+
+Maintenez **Maj** ou **Ctrl** en cliquant pour sélectionner plusieurs éléments. Vous pouvez les déplacer ensemble ou ouvrir **Paramètres d’affichage de la sélection** pour modifier en groupe le fond, la couleur du texte, les bordures, les arrondis ou l’opacité.
+
+Pour redimensionner une tuile, sélectionnez-la puis faites glisser la poignée située dans son coin inférieur droit. Vous pouvez aussi régler sa position, sa taille et son **Z-index** dans la barre latérale. La taille des commandes seules est gérée par Jeedom. Le repère bleu se dessine à l’extérieur de la bordure de l’élément. Pendant la sélection, le Z-index continue de déterminer l’ordre de superposition.
+
+---
+
+## Outils d'alignement
+
+Sélectionnez au moins deux éléments pour activer les boutons d’alignement. Ils utilisent les bords et le centre du rectangle qui englobe la sélection.
+
+| Bouton | Action |
+|---|---|
+| **Gauche** / **Droite** | Aligne les bords gauches ou droits |
+| **Centrer H** | Aligne les centres horizontalement |
+| **Haut** / **Bas** | Aligne les bords supérieurs ou inférieurs |
+| **Centrer V** | Aligne les centres verticalement |
+
+---
+
+## Ajouter des éléments
+
+Le menu déroulant **Ajouter…** dans la barre d’outils propose six types d’ajout :
+
+| Option | Description |
+|---|---|
+| **Un élément** | Ouvre la palette d’équipements et commandes, groupée par objet Jeedom. Sélection multiple par case à cocher, puis **Ajouter à la page**. |
+| **Des commandes** | Parcours détaillé avec filtres par objet, équipement et type de commande (info/action, sous-types). Permet de sélectionner des commandes individuelles. |
+| **Une zone** | Crée une zone de couleur ou un overlay décoratif directement sur la page. Voir [Ajouter et configurer une zone](#ajouter-et-configurer-une-zone). |
+| **Un texte** | Crée un widget texte/HTML avec aperçu en direct. Réglages de police, couleur, fond, alignement et cadre. |
+| **Un lien** | Ajoute un lien vers une page MyHome, un plan Jeedom, une vue ou une URL externe, avec label et icône. |
+| **Une image / caméra** | Ajoute une image (upload, bibliothèque) ou un flux caméra (Jeedom, Skaping, Roundshot). |
+
+Enregistrez vos retouches en cours avant l’ajout. Chaque élément ajouté apparaît en haut à gauche de la page, en tenant compte du menu visible.
+
+---
+
+## Ajouter et configurer une zone
+
+1. Choisissez la page, puis cliquez sur **Ajouter une zone**.
+2. Donnez un **Nom de l’équipement** unique dans son objet Jeedom. Choisissez **Zone de couleur** pour un fond, **Overlay décoratif** pour un contour ou une ligne, ou **Zone tiroir** pour un tiroir coulissant. Un **Titre** vide laisse l’overlay sans texte.
+3. Réglez les paramètres et cliquez sur **Enregistrer**. MyHomeDesign crée l’équipement, le place en haut à gauche de la page en tenant compte du menu visible, puis le sélectionne.
+4. Pour modifier ses paramètres, sélectionnez la zone depuis la liste ou le canvas et cliquez sur **Configurer la zone**. Pour enregistrer un déplacement, un redimensionnement ou un changement de Z-index, cliquez sur **Enregistrer la page**.
+
+## Supprimer la sélection
+
+**Supprimer la sélection** retire les éléments de la page après confirmation. Les zones créées avec **Ajouter une zone** font exception. Leur suppression efface définitivement l’équipement Jeedom et tous ses placements, même sur d’autres pages. Les équipements ajoutés par le parcours habituel restent disponibles dans Jeedom.
+
+Depuis l’éditeur officiel Jeedom, la suppression de l’emplacement d’origine ou du Design est prise en compte au prochain passage de la tâche planifiée MyHomeDesign.
+
+---
+
+## Graphiques natifs Jeedom
+
+Ajoutez le graphique dans le mode édition du Design Jeedom de la page. Il apparaît dans l’Édition et dans le Design principal. Vous pouvez ensuite déplacer le graphique, le redimensionner et ajuster son Z-index depuis **Édition**. Les séries, la période et les options viennent de la configuration du graphique Jeedom.
+
+Le graphique reprend la surface du thème MyHome actif, ainsi que les couleurs des axes, de la légende, de l’infobulle, du navigateur et du menu d’export. La courbe noire reprend l’accent du thème. Les autres couleurs de séries et l’option de fond transparent sont conservées.
+
+## CSS de la tuile
+
+Pour déplacer la fenêtre CSS, maintenez le clic sur son titre et faites-la glisser.
+
+Sélectionnez un seul équipement dans **Édition**, puis cliquez sur **CSS de la tuile** pour ouvrir l’éditeur.
+
+1. Choisissez **Tuile entière** ou sélectionnez un sous-élément dans la liste **Sélecteur CSS de l’élément**. Vous pouvez aussi cliquer sur **Sélectionner un élément**, puis cliquer sur la partie à modifier dans l’aperçu. Le sélecteur généré s’affiche sous la liste.
+2. Pour une retouche sans saisie de CSS, choisissez une propriété de couleur, puis une **Couleur du thème**. Cliquez sur **Appliquer la couleur** pour voir le résultat.
+3. Pour une retouche avancée, saisissez vos déclarations dans le champ CSS. Elles s’appliquent à la cible sélectionnée dans cette tuile.
+4. Cliquez sur **Enregistrer la page** pour conserver la retouche.
+
+**Annuler la retouche** rétablit le CSS enregistré de la tuile. **Réinitialiser le CSS** prépare la suppression de ses retouches CSS. Enregistrez la page pour appliquer la réinitialisation.
+
+---
+
+## Enregistrer la page
+
+Cliquez sur **Enregistrer la page** pour sauvegarder toutes les modifications de position, taille et CSS effectuées dans l'éditeur visuel. Ce bouton devient actif dès qu'une modification est en attente.
+
+:::info
+MyHomeDesign et l’éditeur de Design Jeedom utilisent les mêmes éléments placés dans le Design de la page. Les changements de disposition enregistrés dans l’un sont visibles dans l’autre à la réouverture. Les retouches avancées de CSS se règlent dans **CSS de la tuile**.
+:::

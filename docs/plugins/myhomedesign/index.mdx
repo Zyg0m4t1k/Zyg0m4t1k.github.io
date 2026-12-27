@@ -1,0 +1,231 @@
+---
+title: "myHome Design — Tableaux de bord domotiques personnalisés pour Jeedom"
+description: "Créez des interfaces domotiques visuelles, multi-pages et thématisées directement dans Jeedom. Cartes lumières, volets, thermostat, sécurité, météo et plus encore."
+keywords:
+  - myHome Design Jeedom
+  - plugin dashboard Jeedom
+  - interface domotique personnalisée
+  - tableau de bord Jeedom
+  - plugin thème Jeedom
+  - cartes widgets Jeedom
+hide_title: true
+---
+
+import PluginHero from '@site/src/components/PluginHero';
+
+<PluginHero
+  pluginId="myhomedesign"
+  title="Plugin myHome Design"
+  description="Créez des tableaux de bord domotiques **visuels, multi-pages et thématisés** directement dans Jeedom."
+  icon="/img/plugins/myhomedesign_icon.png"
+/>
+
+**MyHomeDesign est un complément à l’éditeur de Design officiel de Jeedom.** Les pages du projet restent des Designs Jeedom que vous pouvez ouvrir et modifier dans l’éditeur officiel.
+
+Certains équipements et éléments, comme les graphiques natifs de Jeedom, doivent être ajoutés depuis le **mode édition du Design de la page**. Une fois enregistrés dans Jeedom, ils apparaissent dans l’onglet **Édition** et dans le Design principal de MyHomeDesign. Vous pouvez ensuite les déplacer, les redimensionner et modifier leur ordre de superposition depuis **Édition**, selon les réglages disponibles pour chaque élément.
+
+MyHomeDesign ajoute les pages multi-pièces, les cartes d’équipements, les menus de navigation, les thèmes visuels et la mise à jour des états en temps réel.
+
+Il s'adresse aux utilisateurs souhaitant aller au-delà du dashboard Jeedom standard, en créant une expérience visuellement cohérente, responsive et pilotable depuis n'importe quel appareil.
+
+---
+
+## ✨ Fonctionnalités principales
+
+- **Layouts multi-pages** — Organisez vos pièces en pages distinctes avec leur propre contenu
+- **11 thèmes visuels** — Dark Neon, Glass Night, Light Glass, Electric, Warm Amber, Rose Poudré, Neon, Dark Navy, Dark Tech, Graphite Satin, Jeedom
+- **Cartes d'équipements** — Lumières (couleur, température), volets, thermostat, prises, sécurité, multimédia, scénarios…
+- **Widgets avancés** — Résumé de pièce, aperçu global, monitoring serveur, station météo, météo SwissMétéo, thermostat cadran, timeline, log monitor, zone modale, zone tiroir…
+- **Éditeur visuel** — Ajout d'éléments, commandes, zones, textes, liens et images/caméras. Déplacement, alignement et CSS par tuile
+- **Menu de navigation** — Barre configurable à gauche, à droite, en haut ou en bas
+- **Mise à jour des états** — Mise à jour automatique des valeurs sans rechargement de page
+- **Affichage adaptatif** — Mise à l’échelle du Design en mode Contain ou Cover
+- **Système de thèmes** — Thèmes intégrés + création de thèmes personnalisés, attribution par utilisateur et export ZIP
+- **Templates de commandes** — Applique un rendu cohérent à toutes les commandes d'un même type générique
+
+---
+
+## 🔧 Prérequis
+
+- Jeedom **4.4** ou supérieur
+- Debian 12 ou 13
+- Compatible : Smart, Luna, Atlas, RPi, Docker, DIY, Mobile
+
+Aucune dépendance externe ni démon nécessaire.
+
+---
+
+
+## 🚀 Créer un premier projet MyHome
+
+### 1. Créer un projet
+
+Dans **Plugins → Programmation → myHome Design**, cliquez sur **MyHome**.
+
+Saisissez le **nom du projet MyHome** dans la fenêtre qui s’ouvre, puis validez. Dans l’onglet **Général**, vous pouvez choisir un objet parent et cliquer sur **Sauvegarder**.
+
+### 2. Configurer le projet
+
+Dans **Général**, choisissez le thème, le fond et le mode d’affichage. Cliquez sur **Sauvegarder** pour enregistrer le projet et créer son Design racine. Pour régler la navigation, ouvrez l’onglet **Menu**.
+
+### 3. Créer des pages
+
+Dans **Pages**, cliquez sur **Ajouter une page** pour partir d’une page vide. Pour partir d’un Design existant, choisissez-le puis cliquez sur **Copier dans MyHome**.
+
+Ajoutez des équipements ou des commandes depuis **Palette** ou **Édition**. Vous pouvez aussi les placer directement dans le Design de la page avec **Ouvrir dans Jeedom**.
+
+### 4. Ouvrir le projet
+
+Cliquez sur **Ouvrir le Design** dans la configuration du projet pour afficher le Design racine.
+
+---
+
+## 🃏 Cartes d'équipements
+
+Chaque carte représente un équipement Jeedom et affiche ses commandes de façon contextuelle.
+
+### Cartes disponibles
+
+| Carte | Équipements cibles | Commandes gérées |
+|---|---|---|
+| **Lumière** | Ampoules, spots, rubans | État, luminosité, couleur RGB, température couleur (Mired/Kelvin) |
+| **Volet** | Volets roulants, stores | Position (%), montée/descente/stop |
+| **Thermostat** | Thermostats, climatiseurs | Température actuelle, consigne, mode, état, humidité, temp. extérieure |
+| **Thermostat cadran** | Thermostats (cadran SVG) | Cadran 240°, consigne par stepper/slider, boutons de mode dynamiques |
+| **Prise** | Prises connectées | État, puissance (W), consommation (kWh) |
+| **Sécurité** | Alarmes, détecteurs | Armé, entrée, entrée armée, alerte |
+| **Multimédia** | TV, enceintes, Box | Volume, play/pause, titre en cours |
+| **Scénario** | Scénarios Jeedom | Déclenchement, état |
+| **Statut** | Capteurs génériques | Affichage de n'importe quelle commande info |
+| **Universel** | Tout équipement | Carte flexible avec actions et états configurables |
+| **Résumé de pièce** | Pièce Jeedom | Synthèse des équipements d'une pièce (lumières allumées, volets ouverts, température…) |
+| **Aperçu global** | Multi-pièces | Vue d'ensemble de tous les objets Jeedom |
+| **Monitoring serveur** | Jeedom / serveur | CPU, RAM, disque, réseau |
+| **Log Monitor** | Logs Jeedom | Affichage temps réel d'un fichier de log |
+| **Timeline** | Historique Jeedom | Chronologie des événements |
+| **Météo SwissMétéo** | Plugin SwissMétéo | Prévisions météo illustrées |
+| **Station Météo** | Plugins weather / swissmeteo | Température, humidité, vent, pression, pluie, arc solaire (13 commandes proxy) |
+| **Zone couleur** | Décoration du Design | Zone colorée pour habiller une partie de la page |
+| **Zone modale** | Décoration / navigation | Bouton ouvrant une fenêtre personnalisable aux couleurs du thème |
+| **Zone tiroir** | Décoration / navigation | Zone avec tiroir coulissant (droite, gauche, haut, bas), dimensions et opacité indépendantes |
+| **Dark Neon Card** | Thème dark_neon | Carte spécialisée pour le thème Dark Neon |
+| **Notification** | Alertes | Affichage de notifications |
+
+### Accent couleur
+
+Le thème du projet définit une **couleur d’accent** avec la variable CSS `--mh-accent`. Les cartes qui utilisent cette variable reprennent cette couleur.
+
+---
+
+## 🎨 Système de thèmes
+
+### Thèmes intégrés
+
+| Thème | Style | Mode |
+|---|---|---|
+| **Dark Neon** | Sombre, lueurs néon bleues/violettes | Sombre |
+| **Glass Night** | Effet verre dépoli sur fond sombre | Sombre |
+| **Light Glass** | Verre clair, minimaliste | Clair |
+| **Electric** | Accents électriques vifs | Sombre |
+| **Warm Amber** | Tons chauds ambrés | Sombre |
+| **Neon** | Néon pur, saturé | Sombre |
+| **Dark Tech** | Industriel sombre | Sombre |
+| **Dark Navy** | Palette bleu nuit | Sombre |
+| **Graphite Satin** | Gris graphite et surfaces satinées | Sombre |
+| **Rose Poudré** | Tons rosés doux et poudrés | Sombre |
+| **Jeedom** | Identique au thème Jeedom | Adaptatif |
+
+### Créer un thème personnalisé
+
+Depuis **Gestion → Thèmes**, saisissez un nom et validez. MyHomeDesign crée un thème à partir de **Dark Neon**. Sélectionnez ce thème dans **Général** du projet, puis utilisez l’onglet **Thème** pour ajuster les variables proposées. Le bouton **Exporter** de la configuration du thème personnalisé produit une archive ZIP.
+
+---
+
+## 📋 Templates de commandes
+
+Les **templates** définissent comment une commande Jeedom est rendue dans une carte.
+
+Ils sont organisés par **sous-type** :
+
+| Sous-type | Exemples de rendus disponibles |
+|---|---|
+| `binary` | Badge état, carte bouton, LED indicateur |
+| `numeric` | Jauge, valeur numérique, sparkline |
+| `string` | Texte, label coloré |
+| `action` | Bouton simple, bouton toggle |
+| `slider` | Slider horizontal, slider vertical |
+| `color` | Swatch couleur, palette |
+| `message` | Champ texte + titre |
+
+Chaque template intégré peut être **copié** pour être personnalisé (HTML + CSS).
+
+---
+
+## 📱 Affichage sur petit écran
+
+Dans **Général → Mode d’affichage**, choisissez **Contain** pour faire tenir le Design dans l’espace disponible ou **Cover** pour remplir l’écran avec un rognage possible. **Scroll** et **None** gardent la taille réelle du canvas. Sur les petits écrans, les menus latéraux se présentent sous forme de barre en bas.
+
+---
+
+## ⏱️ Mise à jour temps réel
+
+Les cartes se mettent à jour **automatiquement** sans rechargement de page :
+
+Le runtime MyHome s’abonne aux mises à jour des commandes Jeedom pour actualiser les valeurs affichées.
+
+---
+
+## 🔗 Intégrations
+
+- **SwissMétéo** — La carte météo utilise le plugin SwissMétéo si installé
+- **Scénarios Jeedom** — Déclenchement direct depuis les cartes de scénarios
+- **Types génériques** — La carte associée est choisie automatiquement selon le `generic_type` de la commande
+
+---
+
+## 🛠️ Dépannage
+
+### Le layout ne s'affiche pas
+
+- Vérifiez que le projet est **activé**.
+- Cliquez sur **Sauvegarder**, puis utilisez **Ouvrir le Design** pour vérifier le Design racine.
+
+### Les valeurs ne se mettent pas à jour
+
+- Vérifiez les commandes liées aux cartes (elles doivent être des commandes **info**)
+- Désactivez temporairement le cache navigateur (Ctrl+Shift+R)
+
+### Une carte est vide
+
+- Vérifiez que les types génériques des commandes correspondent au type de carte attendu
+- Reconfigurer la carte depuis la modale de configuration de l'équipement
+
+---
+
+## 📖 Documentation par onglet
+
+La configuration d'un projet myHome est organisée en six onglets. Chaque page ci-dessous détaille un onglet :
+
+| Onglet | Description |
+|---|---|
+| [Général](./onglet-general) | Thème, fond, canvas Jeedom, viewport, thème par utilisateur |
+| [Pages](./onglet-pages) | Création et gestion des pages, positions, z-index |
+| [Thème](./onglet-theme) | Éditeur de variables CSS du thème actif |
+| [Palette](./onglet-palette) | Ajouter des cards, templates, widgets et menus aux pages |
+| [Menu](./onglet-menu) | Position, style, logo et entrées de navigation |
+| [Édition](./onglet-edition) | Éditeur visuel, alignement, CSS par tuile |
+
+---
+
+## 📚 Références
+
+| Page | Description |
+|---|---|
+| [Templates de commandes](./templates) | Catalogue complet des templates intégrés par sous-type |
+| [Widgets](./widgets) | Catalogue complet des widgets disponibles et leurs paramètres |
+
+---
+
+## 📝 Changelog
+
+Voir le [Changelog](./changelog) pour l'historique complet des versions.
