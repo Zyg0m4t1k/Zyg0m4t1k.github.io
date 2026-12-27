@@ -1,0 +1,63 @@
+---
+title: Changelog
+hide_title: true
+sidebar_position: 99
+---
+
+## 2026-12-27
+
+### Nouveaux widgets
+- **Station Météo** (`station_meteo_card`) : température, min/max, humidité, vent, pression, pluie, nébulosité, ensoleillement, arc solaire lever/coucher. Compatible plugins weather et swissmeteo. Commandes proxy configurables manuellement avec auto-remplissage depuis la source.
+- **Thermostat cadran** (`thermostat_dial`) : cadran SVG 240° avec arc de progression, flamme animée, réglage de consigne par stepper et slider, boutons de mode dynamiques. En-tête personnalisable (titre, icône, image, masquable). Bornes automatiques depuis la commande ou réglables manuellement.
+- **Zone modale** (`modal_zone`) : bouton ouvrant une fenêtre personnalisable aux couleurs du projet, avec réglages de taille, opacité et thème.
+- **Zone tiroir** (`drawer_zone`) : zone transparente avec bouton ouvrant un tiroir coulissant (droite, gauche, haut, bas). Dimensions, opacité et thème du tiroir indépendants de la zone. Bouton centrable.
+
+### Éditeur visuel
+- Nouveau menu déroulant **Ajouter…** dans la barre d’outils avec six types d’ajout : élément (palette), commandes (parcours détaillé par objet/équipement/type), zone, texte, lien et image/caméra.
+- Ajout de liens vers des pages, plans, vues ou URL avec label et icône.
+- Ajout d’images depuis la bibliothèque, l’upload fichier ou des caméras externes (Skaping, Roundshot).
+- Optimisation du rafraîchissement : la sélection et le déplacement ne recalculent plus la totalité du plan.
+- Lazy init du panneau CSS : les couleurs de l’iframe ne sont calculées qu’à l’ouverture du panneau.
+
+### Dashboard natif — isolation des widgets
+- **Station Météo** : bandeau `.widget-name` Jeedom affiché sur le Dashboard natif (nom, objet, alerte). En-tête interne masqué hors Dashboard. Layout flex column, divider adaptatif `--txt-color`, guard `editingMode` pour le backdrop-filter.
+- **Server Card** et **Room Summary** : bandeau natif centré, carte interne transparente, exclusion des arrondis et ombres dans la grille native.
+- Protection de la transparence : la station météo est exclue du reset transparent dans la grille native (`tile_transparency.css`, `tcc_widgets.css`).
+
+### Améliorations
+- Système de transparence unifié : paramètre `transparent` disponible sur les widgets station météo, thermostat cadran et zone modale.
+- Isolation des thèmes : les classes `myhome-theme-*` et les variables inline sont nettoyées du `body` lors de la navigation SPA.
+- Harmonisation des templates de commandes intégrés : paramètres `show_state`, `time`, `size` et `name` normalisés sur les templates binaires, string, couleur et input/select.
+- Les fonctions `getTileCss` et `validateTileCss` sont intégrées dans le plugin et ne dépendent plus du core.
+- Identifiants de modales remplacés par des identifiants propres au plugin (plus de conflit avec `jee_modal`).
+- Paramètre `eq_id` unifié pour la sélection de l’équipement source (station météo, thermostat cadran).
+- Correction du slot Design pour les widgets de type template de commande.
+- Correction de la fuite de classe thème lors de la navigation entre pages.
+- Suppression de code mort : classes façade (`myhomedesignMyHomeManager`), anciens éditeurs JS (`canvas.js`, `editor.js`, `editor_preview.js`, `dark_neon_card.js`), onglet widgets (`widgetsTab.js/php`), actions AJAX obsolètes (`statusCardData`, `getLog`, `setLog`, `getCoreTemplates`, `getCmdWidget`, `getObjectWidget`, `getEqHtml`, `syncLogMonitor`, `getBatteryConfig`, `setPreviewDraft`).
+- Correction de la copie du fond de page : le fichier est re-téléchargé si la copie locale est vide, et l’erreur de copie est loguée au lieu de crasher silencieusement.
+
+---
+
+## 2026-12-17
+
+- Ajout et configuration de zones de couleur et d’overlays depuis **Édition**. Le nom Jeedom et le titre affiché sont distincts. La suppression d’une zone créée dans l’Édition supprime l’équipement associé et ses placements.
+- Menu configurable par page. Le mode **Repliable** propose **Menu configuré**, **Hamburger** en grille ou **Tuile** en liste. Les présentations suivent le thème actif.
+- Affichage des graphiques Jeedom dans le Design principal, avec des surfaces, des infobulles et des commandes assorties au thème MyHome.
+- Actualisation de l’onglet Édition à l’ouverture, mise à jour de la palette des zones et respect du Z-index pendant l’édition.
+- Renommage du widget `timeline_tools` en `timeline` avec conservation de la compatibilité.
+- Bordure plus lisible pour les équipements actifs sous **Graphite Satin**.
+- Template **Historique** avec date et heure au survol et statistiques repliables. Badge numérique adapté au thème, avec un format **Chip** compact quand le nom est masqué.
+
+## 2026-12-14 — v0.2
+
+### Nouveautés
+- Version 0.2 du plugin myHome Design
+- Layouts multi-pages avec thèmes visuels (10+ thèmes intégrés : Dark Neon, Glass Night, Light Glass, Electric, Warm Amber…)
+- Cartes d'équipements contextuelles : lumière (couleur + température), volet, thermostat, prise, sécurité, multimédia, scénario, statut, universel
+- Widgets avancés : résumé de pièce, aperçu global, monitoring serveur, log monitor, timeline, météo SwissMétéo, zone couleur, Dark Neon Card
+- Thèmes intégrés et personnalisés, attribution par utilisateur et export ZIP
+- Templates de commandes par sous-type (binary, numeric, string, action, slider, color, message)
+- Menu de navigation configurable vers les pages du projet MyHome
+- Mise à jour des valeurs par les événements de commandes Jeedom
+- Éditeur visuel des pages, ajout groupé, alignement et édition CSS par tuile
+- Copie d’un Design existant dans une page MyHome
