@@ -1,0 +1,90 @@
+---
+title: "Onglet Pages"
+description: "Gérer les pages d'un projet myHome : création, suppression, fond par page, positions et z-index des éléments."
+---
+
+# Onglet Pages
+
+L'onglet **Pages** permet de gérer les pages qui composent le projet myHome. Chaque page correspond à un **planHeader Jeedom distinct** (un Design). Les widgets sont placés directement dans le Design Jeedom correspondant — myHome synchronise automatiquement les positions.
+
+---
+
+## Créer une page
+
+Cliquez sur **Ajouter une page**. Un planHeader Jeedom est créé automatiquement et lié à la page.
+
+Saisissez le nom de la page lorsque Jeedom vous le demande. MyHomeDesign attribue un identifiant interne à la page.
+
+---
+
+## Importer depuis un Design existant
+
+La liste déroulante **Choisir un Design existant** permet de sélectionner un planHeader Jeedom déjà présent sur votre instance.
+
+Cliquez sur **Copier dans MyHome** pour créer une page liée à un nouveau Design Jeedom. La copie reprend les éléments, leur disposition, les dimensions et le fond du Design source. MyHomeDesign recrée ses propres repères techniques pour la nouvelle page.
+
+:::info
+Le Design source est conservé. Les widgets de la copie restent liés aux mêmes équipements et commandes Jeedom. Vous pouvez modifier la disposition de la copie dans MyHomeDesign ou avec **Ouvrir dans Jeedom**. Les deux éditeurs travaillent sur le même Design copié.
+:::
+
+---
+
+## Paramètres d'une page
+
+Chaque page dispose de son propre panneau de configuration accessible via les sous-onglets.
+
+### Affichage du menu
+
+Configurez le menu de chaque page dans **[Menu → Affichage du menu par page](../onglet-menu#affichage-du-menu-par-page)**.
+
+### Image de fond
+
+Chemin ou URL d'une image de fond spécifique à cette page. Si le champ est vide, une page créée dans MyHomeDesign utilise le fond global défini dans [Général](../onglet-general). Une page importée garde le fond de son Design copié, s’il en a un.
+
+### Tableau des éléments
+
+Le tableau liste tous les éléments présents dans le Design Jeedom de la page (équipements et commandes) avec leurs propriétés :
+
+| Colonne | Description |
+|---|---|
+| **Nom** | Nom de l'équipement ou de la commande |
+| **Type** | Type de l'élément (`eqLogic`, `cmd`, type de widget…) |
+| **Position** | Coordonnées X, Y et dimensions L (largeur), H (hauteur) en pixels |
+| **Z-index** | Ordre de superposition. Jeedom utilise des z-index ≥ 999. |
+| **Ignorer le thème** | Si coché, cet équipement n'hérite pas du thème myHome |
+| **Action** | Supprimer l'élément de la page |
+
+### Modifier les positions
+
+Les champs **X**, **Y**, **L**, **H** sont éditables directement dans le tableau.
+
+- Pour les commandes (`cmd`), la largeur et la hauteur sont gérées par le widget Jeedom et ne peuvent pas être modifiées ici.
+- Cliquez sur **Sauvegarder positions et tailles** pour appliquer les changements au planHeader Jeedom.
+
+### Modifier les z-index
+
+Modifiez les valeurs dans la colonne **Z-index**, puis cliquez sur **Sauvegarder les Z-index**.
+
+:::tip
+Les z-index gèrent la superposition des widgets. Un élément avec un z-index plus élevé apparaît devant les autres. Jeedom réserve les valeurs à partir de 999.
+:::
+
+### Ignorer le thème
+
+Cochez la case **Ignorer le thème** pour qu'un équipement spécifique ne reçoive pas le thème myHome. Utile pour des widgets avec un rendu visuel autonome.
+
+---
+
+## Ouvrir le Design
+
+Chaque page dispose d'un bouton **Ouvrir dans Jeedom** qui ouvre le Design correspondant dans un nouvel onglet. Passez en mode édition dans Jeedom pour modifier sa disposition.
+
+C'est là que vous placez, déplacez et redimensionnez vos widgets directement dans le canvas.
+
+---
+
+## Supprimer une page
+
+Le bouton **Supprimer** retire la page du projet et supprime le Design Jeedom associé lorsque ce Design appartient au projet. Pour une page importée, cette action supprime le Design copié. Le Design source est conservé.
+
+Les équipements des zones créées avec **Ajouter une zone** sur la page supprimée sont définitivement supprimés, ainsi que leurs éventuels autres placements.

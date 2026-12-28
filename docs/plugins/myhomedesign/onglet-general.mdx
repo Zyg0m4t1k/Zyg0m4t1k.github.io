@@ -1,0 +1,96 @@
+---
+title: "Onglet Général"
+description: "Configuration de l'équipement myHome : thème, fond, canvas Jeedom, mode viewport et thème par utilisateur."
+---
+
+# Onglet Général
+
+L'onglet **Général** regroupe tous les réglages globaux du projet myHome : identité de l'équipement, apparence (thème, fond), dimensions du canvas Jeedom et comportement d'affichage.
+
+---
+
+## Équipement
+
+| Champ | Description |
+|---|---|
+| **Nom** | Nom de l’équipement MyHome dans Jeedom |
+| **Objet parent** | Objet Jeedom auquel appartient ce projet |
+| **Activer** | Active ou désactive tout le projet |
+
+---
+
+## Thème
+
+### Thème MyHome
+
+Choisissez le thème visuel appliqué à l'ensemble du projet.
+
+- Le bouton **Appliquer** sauvegarde le thème du projet et l’applique à l’utilisateur connecté. Si un thème était déjà attribué à ce compte, cette attribution est mise à jour. Cliquez ensuite sur **Édition** pour actualiser le rendu.
+- Les thèmes intégrés sont marqués *(intégré)*. Les thèmes personnalisés créés depuis **Gestion → Thèmes** sur la page du plugin apparaissent également ici.
+
+Thèmes intégrés disponibles dans le sélecteur — Dark Navy, Dark Neon, Dark Tech, Electric, Glass Night, Graphite Satin, Jeedom, Light Glass, Neon, Rose Poudré et Warm Amber.
+
+### Fond
+
+Trois modes disponibles :
+
+| Mode | Comportement |
+|---|---|
+| **Aucun (fond du thème)** | Utilise la couleur ou l'image définie par le thème actif |
+| **Fond personnalisé** | Applique une couleur unie choisie via le color-picker |
+| **Image / URL** | Utilise une image (chemin local ou URL externe) |
+
+---
+
+## Design Jeedom
+
+### Taille du canvas
+
+Largeur et hauteur en pixels du canvas logique. Cette taille s’applique au Design racine et aux pages créées dans le projet. Les pages importées avec **Copier dans MyHome** conservent les dimensions de leur Design copié.
+
+La taille par défaut est **1920 × 1080 px**. Pour des tablettes ou des écrans plus petits, adaptez ces valeurs.
+
+:::info Canvas logique
+L’enregistrement d’une nouvelle taille met aussi à jour les dimensions du Design racine et des pages existantes créées dans MyHomeDesign. Le mode d’affichage règle ensuite la façon dont le canvas est affiché à l’écran.
+:::
+
+### Mode d'affichage
+
+Définit comment le canvas logique est rendu dans la fenêtre du navigateur :
+
+| Mode | Comportement |
+|---|---|
+| **Contain** *(recommandé)* | Réduit le canvas pour qu'il tienne entièrement dans la fenêtre. Peut laisser des bandes si les proportions diffèrent. |
+| **Cover** | Remplit toute la fenêtre, peut rogner les bords si les proportions diffèrent. |
+| **Scroll** | Affiche à la taille réelle du canvas, avec scrollbars si nécessaire. |
+| **None** | Taille réelle, sans scroll, le contenu hors-fenêtre est clippé. |
+
+### Design racine
+
+Chaque projet myHome possède un **planHeader Jeedom racine** (Design) créé automatiquement à la première sauvegarde. C'est le conteneur principal du projet.
+
+- Les widgets sont placés dans les **Designs des pages** (planHeaders de chaque page), pas dans le Design racine.
+- Un lien **Ouvrir** permet d'accéder directement au Design racine dans Jeedom.
+
+### Responsive
+
+La case **Responsive** est enregistrée dans la configuration. Dans cette version, c’est le **Mode d’affichage** qui commande la mise à l’échelle du canvas. **Contain** et **Cover** adaptent l’échelle à l’espace disponible. Les positions définies dans le Design sont conservées à cette échelle.
+
+---
+
+## Thème par utilisateur
+
+Cette section apparaît uniquement si le Design racine a déjà été créé.
+
+Permet d'attribuer un **thème différent selon l'utilisateur connecté**. Chaque utilisateur Jeedom peut ainsi voir le projet avec son propre thème.
+
+Workflow :
+1. Sélectionnez un **utilisateur** dans la liste déroulante.
+2. Choisissez le **thème** à lui attribuer.
+3. Cliquez sur **Enregistrer l'association**.
+
+La table récapitulative affiche toutes les associations actives pour ce projet. Dans le Design, le bouton palette permet de changer de thème. Si le compte connecté possède une attribution, le sélecteur rapide modifie cette attribution pour le projet.
+
+:::tip
+Un utilisateur sans association voit le thème global du projet. Pour rétablir ce comportement pour un utilisateur, sélectionnez **Thème du projet** et enregistrez l’association.
+:::

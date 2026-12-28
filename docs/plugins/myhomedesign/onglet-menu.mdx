@@ -1,0 +1,103 @@
+---
+title: "Onglet Menu"
+description: "Configurer le menu de navigation d'un projet myHome : position, style, accent, logo et entrées de menu."
+---
+
+# Onglet Menu
+
+L'onglet **Menu** configure le menu de navigation qui permet à l'utilisateur de passer d'une page à l'autre dans le projet myHome.
+
+---
+
+## Position
+
+### Style du menu
+
+Choisissez la position du menu dans le canvas :
+
+| Option | Description |
+|---|---|
+| **Sidebar gauche (fixe)** | Barre verticale fixe sur le côté gauche |
+| **Sidebar droite (fixe)** | Barre verticale fixe sur le côté droit |
+| **Barre haute (fixe)** | Barre horizontale fixe en haut |
+| **Barre basse (fixe)** | Barre horizontale fixe en bas |
+
+### Alignement des items
+
+Définit comment les entrées du menu sont distribuées dans la barre :
+
+| Option | Comportement |
+|---|---|
+| **Début** | Items alignés au début (gauche ou haut selon l'orientation) |
+| **Centré** | Items centrés dans la barre |
+| **Fin** | Items alignés à la fin (droite ou bas) |
+| **Espacé (space-between)** | Items répartis avec espace entre eux |
+| **Espacé (space-around)** | Items répartis avec espace autour d'eux |
+
+### Taille du menu
+
+Largeur (pour les sidebars) ou hauteur (pour les barres haut/bas) en pixels. Laisser vide pour utiliser la valeur par défaut automatique (220 px pour les menus latéraux, 60 px pour les barres haute et basse).
+
+---
+
+## Accent
+
+Couleur des éléments actifs et mis en valeur dans le menu.
+
+- **Suivre le thème** : utilise la variable `--mh-accent` du thème actif (recommandé).
+- **Couleur personnalisée** : permet de choisir une couleur fixe indépendante du thème, via le color-picker ou les presets de couleurs.
+
+---
+
+## Logo / Marque
+
+La zone logo apparaît en début de menu (haut d'une sidebar, gauche d'une barre).
+
+| Champ | Description |
+|---|---|
+| **Icône** | Classe FontAwesome (ex : `fas fa-home`). Utilisez le sélecteur d'icônes pour parcourir les icônes disponibles. |
+| **Couleur icône** | Couleur de l'icône (color-picker + presets). |
+| **Titre** | Texte principal affiché sous ou à côté de l'icône (ex : `Maison`). |
+| **Sous-titre** | Texte secondaire affiché en dessous du titre (ex : `intelligente`). |
+
+---
+
+## Affichage du menu par page
+
+Choisissez **Toujours visible**, **Repliable** ou **Masqué** pour chaque page, puis cliquez sur **Sauvegarder**. En mode **Masqué**, la page n’affiche aucun bouton de menu.
+
+En mode **Repliable**, le bouton ☰ ouvre le menu et se transforme en ×. Vous pouvez le fermer avec le même bouton, un clic à l’extérieur, **Échap** ou en choisissant une page.
+
+| Présentation | Affichage |
+|---|---|
+| **Menu configuré** | Reprend la disposition du menu du projet |
+| **Hamburger** | Grille de tuiles avec le libellé et l’icône ou l’image de chaque entrée |
+| **Tuile** | Liste de libellés sur un fond dégradé, avec l’entrée active mise en évidence |
+
+Les présentations reprennent le thème actif. Le panneau se superpose au Design, ce qui conserve la disposition des éléments.
+
+## Entrées du menu
+
+Le tableau liste les entrées de navigation. Pour choisir une cible, créez d’abord la page dans l’onglet **Pages**. Si vous partez d’un Design Jeedom existant, ajoutez-le avec **Copier dans MyHome**.
+
+### Ajouter une entrée
+
+Cliquez sur **Ajouter une entrée** pour créer une nouvelle ligne dans le tableau.
+
+### Colonnes du tableau
+
+| Colonne | Description |
+|---|---|
+| **Icône FA** | Classe FontAwesome de l'icône de l'entrée (ex : `fas fa-lightbulb`) |
+| **Image** | Image personnalisée à la place de l'icône (URL ou chemin local) |
+| **Label** | Texte affiché sous l'icône dans le menu |
+| **Page cible** | Page du projet MyHome à ouvrir depuis cette entrée |
+| **Visible** | Affiche ou masque l'entrée sans la supprimer |
+| **Ordre** | Valeur numérique qui détermine la position de l’entrée dans le menu |
+| *(Supprimer)* | Supprime l'entrée du menu |
+
+---
+
+## Ajouter le menu au Design
+
+Le menu configuré dans cet onglet s’affiche avec le projet MyHome. Pour ajouter un équipement de menu autonome, sélectionnez-le dans **[Palette → Menus](../onglet-palette)**, puis cliquez sur **Ajouter les éléments sélectionnés**. MyHomeDesign le place dans le Design racine du projet.

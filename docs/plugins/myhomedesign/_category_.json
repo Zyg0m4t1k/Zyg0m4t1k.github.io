@@ -1,0 +1,8 @@
+{
+  "label": "myHome Design",
+  "position": 11,
+  "link": {
+    "type": "doc",
+    "id": "plugins/myhomedesign/index"
+  }
+}

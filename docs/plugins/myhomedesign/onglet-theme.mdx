@@ -1,0 +1,79 @@
+---
+title: "Onglet Thème"
+description: "Éditeur de variables CSS du thème actif : charger, modifier et enregistrer les tokens de design d'un projet myHome."
+---
+
+# Onglet Thème
+
+L'onglet **Thème** expose l'éditeur de variables CSS du thème actif. Il permet de personnaliser visuellement le thème sans écrire de CSS manuellement.
+
+---
+
+## Principe
+
+Les thèmes myHome sont définis par des **variables CSS** (tokens de design) : couleurs, rayons, espacements, effets… Chaque variable a un nom (`--mh-accent`, `--mh-panel`, etc.) et une valeur.
+
+L'éditeur lit et modifie directement le fichier CSS du thème actif.
+
+:::warning Thèmes intégrés
+Une mise à jour qui remplace le fichier CSS d’un thème intégré peut écraser vos retouches. Pour les conserver séparément, créez un thème personnalisé depuis **Gestion → Thèmes**.
+:::
+
+---
+
+## Interface
+
+### Thème actif
+
+Le nom du thème actuellement appliqué au projet est affiché en haut de l'onglet.
+
+### Boutons d'action
+
+| Bouton | Action |
+|---|---|
+| **Charger les valeurs** | Lit le fichier CSS du thème et remplit le tableau avec les valeurs actuelles |
+| **Appliquer au fichier CSS** | Enregistre toutes les modifications dans le fichier CSS du thème |
+| **Réinitialiser** | Sauvegarde le CSS actuel, puis restaure le fichier de référence du thème s’il existe |
+
+### Tableau des variables
+
+Après avoir cliqué sur **Charger les valeurs**, un tableau s'affiche avec trois colonnes :
+
+| Colonne | Description |
+|---|---|
+| **Variable** | Nom de la variable CSS (ex : `--mh-accent`) |
+| **Valeur** | Valeur actuelle, éditable directement dans le champ |
+| **Description** | Rôle de la variable dans le thème |
+
+Modifiez les valeurs souhaitées puis cliquez sur **Appliquer au fichier CSS** pour sauvegarder.
+
+---
+
+## Variables clés
+
+Les variables les plus couramment modifiées :
+
+| Variable | Rôle |
+|---|---|
+| `--mh-accent` | Couleur d'accentuation principale (boutons actifs, lueurs, icônes) |
+| `--mh-bg` | Couleur de fond général |
+| `--mh-panel` | Fond des cartes et panneaux |
+| `--mh-panel-2` | Fond secondaire (formulaires, boutons) |
+| `--mh-text` | Couleur du texte principal |
+| `--mh-muted` | Couleur du texte atténué |
+| `--mh-border` | Couleur des bordures |
+| `--mh-radius` | Rayon des coins des cartes |
+| `--mh-blur` | Effet de flou (backdrop-filter) |
+
+---
+
+## Créer un thème personnalisé
+
+Pour créer un thème personnalisé durable :
+
+1. Depuis la page principale du plugin, cliquez sur **Gestion → Thèmes**.
+2. Saisissez le **nom du thème** et validez. Ce parcours crée un thème à partir de **Dark Neon**.
+3. Revenez dans la configuration du projet et sélectionnez votre thème dans l'onglet **Général**.
+4. Utilisez l'onglet **Thème** pour affiner les variables.
+
+Dans la configuration d’un thème personnalisé, cliquez sur **Exporter** pour récupérer son archive ZIP.

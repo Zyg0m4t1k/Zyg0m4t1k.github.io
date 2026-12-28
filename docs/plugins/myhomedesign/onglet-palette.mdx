@@ -1,0 +1,77 @@
+---
+title: "Onglet Palette"
+description: "Ajouter des éléments à une page myHome : cards d'équipements, templates de commandes, widgets Tools et menus."
+---
+
+# Onglet Palette
+
+L'onglet **Palette** est le catalogue des éléments disponibles pour peupler les pages du projet. Il regroupe les cards d'équipements, les commandes templateées, les widgets Tools et les menus de navigation.
+
+---
+
+## Workflow
+
+1. Sélectionnez la **page cible** dans la liste déroulante (ou cliquez sur le bouton **Rafraîchir** pour actualiser la liste).
+2. Cochez les éléments à ajouter.
+3. Cliquez sur **Ajouter les éléments sélectionnés**.
+
+Les équipements et commandes sont ajoutés au Design Jeedom de la page cible. Repositionnez-les ensuite dans **Édition** ou directement dans le Design Jeedom. Les équipements de menu autonomes sont placés dans le Design racine.
+
+---
+
+## Templates
+
+Liste les **commandes Jeedom associées à un template déclaré dans MyHomeDesign**. Ces commandes sont regroupées par nom de template.
+
+Cochez une ou plusieurs commandes pour les ajouter à la page sélectionnée en tant qu'éléments de type `cmd`.
+
+:::info
+Cette section est vide si aucune commande n’est associée à l’un de ces templates.
+:::
+
+---
+
+## Cards
+
+Les **cards** (cartes d'équipements) sont les blocs visuels principaux de myHome. Chaque card est associée à un équipement Jeedom et affiche ses commandes de façon contextuelle.
+
+### Types de cards disponibles
+
+| Type | Icône | Équipements cibles |
+|---|---|---|
+| **Lumière** | Ampoule | Lumières, spots, rubans LED |
+| **Volet** | Jalousie | Volets roulants, stores |
+| **Prise** | Prise | Prises connectées |
+| **Thermostat** | Thermomètre | Thermostats, climatiseurs |
+| **Sécurité** | Bouclier | Alarmes, détecteurs |
+| **Multimédia** | Musique | TV, enceintes, Box |
+| **Dark Neon** | Baguette magique | Card spécialisée thème Dark Neon |
+| **Zone couleur** | Pinceau | Zones d'éclairage ambiance |
+
+### Créer une card
+
+Pour les types marqués comme créables (Lumière, Volet, Prise, Thermostat, Sécurité, Multimédia, Dark Neon, Zone couleur) :
+
+1. Cliquez sur le bouton **+** dans l'en-tête du groupe.
+2. Renseignez le **nom** et, lorsque le formulaire le demande, sélectionnez l’**équipement source**. La **Zone couleur** se crée sans source.
+3. Cliquez sur **Créer**.
+
+La card apparaît dans la liste du groupe et peut être cochée pour être ajoutée à une page.
+
+---
+
+## Widgets et zones MyHome
+
+**Palette → Widgets** actualise la liste des zones à l’ouverture. Vous les retrouvez aussi sous **Zones MyHome** dans la fenêtre **Édition → Ajouter un élément**. Pour créer une nouvelle zone directement sur la page, utilisez **[Édition → Ajouter une zone](../onglet-edition#ajouter-et-configurer-une-zone)**.
+
+Le widget **Timeline** affiche les événements de la timeline Jeedom. Les équipements créés sous l’ancien identifiant `timeline_tools` restent compatibles.
+
+## Éléments Tools
+
+Si le **plugin Tools** est installé, ses widgets apparaissent ici, regroupés par catégorie. Les widgets désactivés sont affichés en grisé.
+
+---
+
+## Menus
+
+Liste les **équipements de menu autonomes** disponibles. Cochez un menu pour l’ajouter au **Design racine**. Le menu intégré du projet se règle dans l’onglet [Menu](../onglet-menu).

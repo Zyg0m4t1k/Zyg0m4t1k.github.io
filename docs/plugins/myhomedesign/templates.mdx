@@ -1,0 +1,138 @@
+---
+title: "Templates de commandes"
+description: "Les templates myHome Design définissent comment une commande Jeedom est rendue dans une page. Catalogue des templates intégrés par sous-type."
+---
+
+# Templates de commandes
+
+Un **template** définit le rendu visuel d'une commande Jeedom dans une page myHome. Il remplace l'affichage par défaut du widget Jeedom par un rendu adapté au contexte graphique du projet.
+
+---
+
+## Principe
+
+Chaque template est lié à une commande par son **type** (`info` / `action`), son **sous-type** (`binary`, `numeric`, `string`, `slider`, `color`, `message`) et un **nom de template**.
+
+Une fois un template assigné à une commande, la commande peut être ajoutée à une page via l'onglet **Palette → Templates**. Les commandes sont regroupées par nom de template dans la palette.
+
+Le template s'applique au niveau de la commande (pas de l'équipement). La même commande peut apparaître sur plusieurs pages en gardant le même rendu.
+
+---
+
+## Templates intégrés
+
+Les templates intégrés couvrent les cas d'usage courants. Ils sont classés par type et sous-type.
+
+### Binaire (`info.binary`)
+
+| Template | Rendu |
+|---|---|
+| `default.card` | Badge état avec libellé on/off configurable |
+| `horizontal.card` | Indicateur binaire horizontal avec icône |
+| `tmplicon.card` | Icône personnalisable selon l'état |
+| `tmpliconline.card` | Icône + ligne de texte |
+| `shutter.card` | État volet (ouvert/fermé) |
+| `leak` | Détecteur de fuite — indicateur couleur |
+| `lock` | Serrure — cadenas animé |
+| `motion` | Présence / mouvement — indicateur |
+| `opening` | Porte / fenêtre — état ouverture |
+| `smoke` | Fumée — alerte visuelle |
+| `window` | Fenêtre — état simplifié |
+
+### Numérique (`info.numeric`)
+
+| Template | Rendu |
+|---|---|
+| `badge.card` | Valeur en badge, unité configurable |
+| `circle.card` | Jauge circulaire |
+| `compass.card` | Boussole animée (direction du vent, cap…) |
+| `gauge.card` | Jauge linéaire horizontale |
+| `history.card` | Mini-graphique sparkline historique |
+| `horizontal.card` | Valeur + barre de progression horizontale |
+| `light.card` | Niveau de luminosité |
+| `line.card` | Valeur en ligne avec unité |
+| `rain.card` | Précipitations — indicateur pluie |
+| `shutter.card` | Position volet en pourcentage |
+| `temp_gauge` | Jauge température SVG |
+| `tile.card` | Tuile valeur + icône |
+| `tmplmultistate.card` | Valeur numérique à états multiples (mapping valeur → icône/couleur) |
+| `vertical.card` | Valeur + barre verticale |
+
+### Chaîne (`info.string`)
+
+| Template | Rendu |
+|---|---|
+| `badge.card` | Texte en badge |
+| `color.card` | Affichage d'une couleur `#RRGGBB` |
+| `line.card` | Texte en ligne simple |
+| `multiline.card` | Texte multi-ligne avec défilement |
+| `tile.card` | Tuile texte + icône |
+| `tmplmultistate.card` | Texte à états multiples (mapping valeur → rendu) |
+| `tmplmultistateline.card` | Idem, format ligne |
+
+### Action autre (`action.other`)
+
+| Template | Rendu |
+|---|---|
+| `button.card` | Bouton simple |
+| `binaryDefault.card` | Bouton toggle binaire |
+| `binarySwitch.card` | Interrupteur toggle animé |
+| `alert.card` | Bouton d'alerte |
+| `tmplicon.card` | Bouton avec icône personnalisable |
+| `tmpliconline.card` | Bouton icône + ligne de texte |
+| `tmplimg.card` | Bouton avec image |
+
+### Action slider (`action.slider`)
+
+| Template | Rendu |
+|---|---|
+| `slider.card` | Slider horizontal standard |
+| `sliderVertical.card` | Slider vertical |
+| `button.card` | Slider sous forme de boutons +/- |
+| `shutter.card` | Slider volet (montée/descente/stop) |
+| `timeShutter.card` | Volet avec durée |
+| `value.card` | Valeur numérique éditable |
+| `tmplicon.card` | Slider avec icône |
+| `tmplimg.card` | Slider avec image |
+
+### Action couleur (`action.color`)
+
+| Template | Rendu |
+|---|---|
+| `default.card` | Swatch couleur simple |
+| `picker.card` | Sélecteur de couleur complet (HSL) |
+| `bulb_color.card` | Contrôle ampoule couleur (roue + luminosité) |
+
+### Action message (`action.message`)
+
+| Template | Rendu |
+|---|---|
+| `input.card` | Champ de saisie titre + message |
+
+### Action select (`action.select`)
+
+| Template | Rendu |
+|---|---|
+| `select.card` | Liste déroulante des options |
+
+---
+
+## Copier un template
+
+Chaque template intégré peut être **dupliqué** pour être personnalisé :
+
+1. Depuis **Plugins → Programmation → myHome Design**, onglet **Templates**
+2. Cliquez sur le template à copier et sélectionnez **Dupliquer**
+3. Le nouveau template est éditable : HTML et CSS sont modifiables directement
+
+Les templates personnalisés apparaissent dans la palette au même titre que les templates intégrés.
+
+---
+
+## Assigner un template à une commande
+
+1. Dans la configuration de l'équipement Jeedom, ouvrez la commande
+2. Onglet **Affichage** → champ **Widget** → sélectionnez le template dans la liste
+3. Sauvegardez
+
+La commande apparaît alors dans **Palette → Templates** du projet myHome.
