@@ -35,7 +35,7 @@ Il s'adresse aux utilisateurs souhaitant aller au-delà du dashboard Jeedom stan
 - **Layouts multi-pages** — Organisez vos pièces en pages distinctes avec leur propre contenu
 - **11 thèmes visuels** — Dark Neon, Glass Night, Light Glass, Electric, Warm Amber, Rose Poudré, Neon, Dark Navy, Dark Tech, Graphite Satin, Jeedom
 - **Cartes d'équipements** — Lumières (couleur, température), volets, thermostat, prises, sécurité, multimédia, scénarios…
-- **Widgets avancés** — Résumé de pièce, aperçu global, monitoring serveur, station météo, météo SwissMétéo, thermostat cadran, timeline, log monitor, zone modale, zone tiroir…
+- **Widgets avancés** — Résumé de pièce, aperçu global, monitoring serveur, station météo, météo SwissMétéo, thermostat cadran, timeline, log monitor, plan interactif, zone modale, zone tiroir, zone menu…
 - **Éditeur visuel** — Ajout d'éléments, commandes, zones, textes, liens et images/caméras. Déplacement, alignement et CSS par tuile
 - **Menu de navigation** — Barre configurable à gauche, à droite, en haut ou en bas
 - **Mise à jour des états** — Mise à jour automatique des valeurs sans rechargement de page
@@ -108,8 +108,90 @@ Chaque carte représente un équipement Jeedom et affiche ses commandes de faço
 | **Zone couleur** | Décoration du Design | Zone colorée pour habiller une partie de la page |
 | **Zone modale** | Décoration / navigation | Bouton ouvrant une fenêtre personnalisable aux couleurs du thème |
 | **Zone tiroir** | Décoration / navigation | Zone avec tiroir coulissant (droite, gauche, haut, bas), dimensions et opacité indépendantes |
+| **Zone menu** | Navigation | Zone de menu autonome configurable (hamburger, tuile, repliable), indépendante du menu global |
+| **Plan interactif** | Plans d'étages | Carousel multi-étages avec icônes d'équipements, zones lumineuses, jour/nuit et commandes temps réel |
 | **Dark Neon Card** | Thème dark_neon | Carte spécialisée pour le thème Dark Neon |
 | **Notification** | Alertes | Affichage de notifications |
+
+### Plan interactif (Floorplan Carousel)
+
+Le **plan interactif** affiche vos plans d'étages sous forme de carousel navigable (1 à 10 étages). Navigation par flèches latérales et indicateurs (dots) avec titre de l'étage courant.
+
+**Étages** — Chaque étage comporte une image de fond (nuit/off), une image jour optionnelle et des zones d'équipements.
+
+**Zones et icônes** — Placez des icônes sur le plan pour représenter vos équipements. Chaque icône reflète l'état temps réel de sa commande info. 28 types de zones sont disponibles :
+
+| Catégorie | Types |
+|---|---|
+| Actionneurs | Lumière, Variateur, Volet, Prise, Thermostat, Serrure |
+| Détecteurs | Mouvement, Présence, Porte, Fenêtre, Sirène, Gyrophare, Mégaphone, Vibration, Fuite d'eau, Fumée, Bris de vitre, Boîte aux lettres |
+| Appareils | Lave-linge, Sèche-linge, Lave-vaisselle, Pompe à chaleur, Brûleur, Niveau d'eau |
+| Générique | Capteur, Alerte |
+
+Le type est auto-détecté depuis le `generic_type` de l'équipement, mais peut être changé manuellement.
+
+**Zones lumineuses** — Optionnellement, une zone peut éclairer une partie du plan quand l'équipement est actif. 8 formes disponibles : rectangle, cercle, ovale, demi-cercle (↓ bas, ↑ haut, ← gauche, → droite) et polygone libre. Les formes sont redimensionnables par 8 poignées. L'effet utilise un filtre `backdrop-filter` (sepia/brightness) découpé par le polygone de la zone.
+
+**Jour/nuit** — Image jour qui apparaît en fondu selon le lever/coucher du soleil (automatique) ou via une commande info binaire (avec option d'inversion).
+
+**Alertes visuelles** — Les détecteurs déclenchent un overlay coloré configurable et le carousel navigue automatiquement vers l'étage concerné. Les indicateurs (dots) affichent l'état par étage : neutre, lumière active (ambre) ou alerte (rouge clignotant).
+
+**Actions directes** — Associez une commande action (et optionnellement une commande OFF) à une icône pour allumer/éteindre au clic.
+
+**Rotation automatique** — Délai configurable (en secondes) pour défiler les étages. La rotation se met en pause pendant 30 s après une interaction utilisateur et s'arrête si une alerte est active.
+
+**Configuration par zone** — Nom, type, forme, équipement source, commande info, commande action ON/OFF, couleur d'alerte, valeur max (dimmer/volet), inversion d'état, activation de la zone lumineuse, position de l'icône (%).
+
+### Zone modale
+
+Bouton ouvrant une **fenêtre flottante** positionnée au centre de l'écran.
+
+| Paramètre | Description |
+|---|---|
+| Libellé / Icône / Image | Texte du bouton, icône FontAwesome ou image. Libellé vide = nom du widget, `none` = masqué |
+| Titre | Titre de la fenêtre (vide = nom du widget) |
+| Largeur / Hauteur | Dimensions en pixels (160–3840 × 100–2160) |
+| Opacité fond | Opacité du fond de la fenêtre (0–100 %) |
+| Voile | Opacité de l'arrière-plan assombri derrière la fenêtre (0 = transparent, 100 = noir) |
+| Barre de titre | Afficher ou masquer la barre avec le bouton fermer |
+| Déplaçable | Permettre le glisser par la barre de titre |
+| Redimensionnable | Permettre le redimensionnement par les bords |
+| Fermer au clic extérieur | Fermer la fenêtre en cliquant en dehors |
+| Animation | Ouverture en fondu, zoom ou sans animation |
+| Thème | Auto (thème du projet) ou thème fixe parmi les 11 thèmes |
+| Transparent | Fond de la fenêtre ou du bouton transparent |
+
+### Zone tiroir
+
+Zone décorative avec un **bouton ouvrant un panneau coulissant** depuis n'importe quel bord.
+
+| Paramètre | Description |
+|---|---|
+| Direction | Droite, gauche, haut ou bas |
+| Largeur / Hauteur tiroir | En pixels ou `auto` (suit la dimension de la zone) |
+| Opacité tiroir | Opacité du fond du panneau (0–100 %) |
+| Transparent | Masquer fond, bordure et flou du tiroir |
+| Centrer le bouton | Centrer le bouton déclencheur horizontalement |
+| Thème | Auto, aucun (personnalisé) ou thème fixe |
+| Couleur / Opacité / Rayon / Flou / Bordure / Ombre | Personnalisation visuelle de la zone décorative (couleur, arrondi, backdrop-filter, bordure, ombre portée) |
+
+Le panneau s'ouvre avec une animation `clip-path` (220 ms). Fermeture par Échap ou clic extérieur. Le bouton affiche un chevron qui pivote selon l'état ouvert/fermé.
+
+### Zone menu
+
+Menu de navigation **autonome** que vous placez librement sur une page, indépendant du menu global du projet.
+
+| Paramètre | Description |
+|---|---|
+| Orientation | Horizontal, vertical ou grille |
+| Affichage | Icône + texte, icône seule ou texte seul |
+| Taille icône | 8 à 96 px |
+| Taille police | 8 à 48 px |
+| Opacité fond | 0–100 % |
+| Bordure | Afficher/masquer (visible uniquement si opacité > 0) |
+| Onglets | Tous les onglets du menu projet ou sélection manuelle |
+
+Les entrées du menu suivent la configuration du menu global du projet (pages, icônes, libellés). L'onglet actif est mis en surbrillance avec la couleur d'accent du thème.
 
 ### Accent couleur
 
