@@ -1,0 +1,236 @@
+---
+title: Tailnet Lock
+sidebar_position: 3
+description: Activer et surveiller Tailnet Lock avec le plugin Tailscale pour Jeedom — protection cryptographique du réseau, signatures d'appareils et alertes.
+---
+
+## Présentation
+
+Tailnet Lock est une fonctionnalité de sécurité avancée de Tailscale permettant de vérifier cryptographiquement les clés des appareils autorisés à communiquer au sein du Tailnet.
+
+Un nouvel appareil doit être **signé par un appareil de confiance** avant de pouvoir communiquer avec les autres appareils du réseau.
+
+Cette protection limite notamment les risques liés à une compromission du serveur de coordination de Tailscale.
+
+## Prérequis
+
+- Disposer des droits administrateur sur le Tailnet.
+- Utiliser des versions compatibles et à jour de Tailscale.
+- Désactiver Device Approval si cette fonctionnalité est activée.
+- Disposer d'au moins deux appareils de confiance (recommandé).
+- Disposer d'un accès local aux machines indépendant de Tailscale.
+- Préparer un emplacement sécurisé pour les secrets de désactivation.
+
+## Accéder à la configuration
+
+Ouvrir la console d'administration Tailscale :
+
+https://login.tailscale.com/admin/settings/device-management
+
+Dans la section Tailnet Lock, lancer la procédure d'activation.
+
+## Sélectionner les appareils signataires
+
+Dans la section « Add signing nodes », ajouter les appareils qui seront autorisés à signer les nouveaux appareils.
+
+Il est fortement recommandé de sélectionner **au minimum deux appareils indépendants**.
+
+Exemples :
+
+- Un ordinateur Windows.
+- Un Raspberry Pi.
+- Un serveur Linux.
+- Un smartphone compatible, s'il est proposé dans la liste.
+
+Éviter de sélectionner uniquement des machines virtuelles hébergées sur le même serveur physique.
+
+Un seul signataire de confiance suffit pour signer un nouvel appareil. Les signataires n'ont pas besoin de rester allumés en permanence.
+
+## Configurer les options de désactivation
+
+Deux possibilités sont proposées.
+
+### Send disablement secret to Tailscale support
+
+Autorise Tailscale à conserver un secret de désactivation afin de pouvoir intervenir en cas de perte des secrets personnels.
+
+### Don't send disablement secret to Tailscale support
+
+Aucun secret de désactivation n'est confié au support Tailscale.
+
+Cette option offre davantage d'indépendance, mais implique une responsabilité supplémentaire concernant la sauvegarde des secrets de désactivation.
+
+En cas de perte de tous les signataires et de tous les secrets, la récupération du Tailnet peut devenir impossible.
+
+## Activer Tailnet Lock
+
+Dans la section « Run command from signing node », copier la commande générée par Tailscale.
+
+Exemple de commande :
+
+```bash
+tailscale lock init --gen-disablements=10 tlpub:XXX tlpub:YYY
+```
+
+:::warning
+Cet exemple est uniquement illustratif. Utiliser impérativement la commande réellement générée par la console d'administration.
+:::
+
+**Depuis Windows** — Ouvrir PowerShell en tant qu'administrateur, coller la commande générée et l'exécuter.
+
+**Depuis Linux** — Ouvrir un terminal sur un appareil signataire et exécuter la commande générée avec `sudo` si nécessaire.
+
+**Depuis un smartphone** — Si le smartphone a été sélectionné comme signataire, il n'est pas nécessaire d'y exécuter la commande d'initialisation. L'initialisation doit être effectuée une seule fois depuis un appareil signataire compatible avec la ligne de commande.
+
+L'activation concerne l'ensemble du Tailnet.
+
+## Sauvegarder les secrets de désactivation
+
+:::danger CETTE ÉTAPE EST ESSENTIELLE
+**Ne pas fermer le terminal avant d'avoir sauvegardé tous les secrets de désactivation générés.**
+
+Si tous les appareils signataires sont perdus et qu'aucun secret de désactivation n'est disponible, **il peut devenir impossible de modifier les signataires ou d'autoriser de nouveaux appareils**.
+
+Si aucun secret n'a été confié à Tailscale, le support ne pourra pas nécessairement rétablir la situation.
+
+**La sauvegarde des secrets est aussi importante que l'activation de Tailnet Lock elle-même.**
+:::
+
+Lors de l'initialisation, Tailscale génère des secrets de désactivation (généralement 10 selon la commande utilisée). Un seul secret valide suffit pour désactiver globalement Tailnet Lock.
+
+### Recommandations de sauvegarde
+
+:::tip Sauvegarder les secrets à plusieurs endroits indépendants
+- **Gestionnaire de mots de passe** sécurisé (1Password, Bitwarden, KeePass…).
+- **Seconde copie** indépendante et chiffrée (clé USB chiffrée, coffre-fort numérique distinct).
+- **Copie papier** éventuellement, dans un endroit physiquement sécurisé.
+- Vérifier que chaque copie est **lisible, accessible et indépendante de Tailscale**.
+- **Ne jamais conserver l'unique copie sur un appareil signataire.**
+:::
+
+### Ne jamais stocker les secrets dans
+
+- La configuration du plugin Jeedom.
+- Une commande info Jeedom.
+- Les logs du plugin.
+- Un scénario Jeedom.
+- Un dépôt Git ou GitHub.
+- Un fichier texte non chiffré.
+- Un e-mail non sécurisé.
+- Une capture d'écran partagée.
+- Une conversation avec une intelligence artificielle.
+
+## Vérifier l'activation
+
+Depuis Windows :
+
+```powershell
+tailscale lock status
+```
+
+Depuis Linux :
+
+```bash
+sudo tailscale lock status
+```
+
+Le résultat doit notamment indiquer :
+
+```text
+Tailnet Lock is ENABLED.
+```
+
+Vérifier également :
+
+- La validité de la signature du noeud local.
+- La présence des clés de signature de confiance.
+- L'accessibilité des appareils existants.
+- Le fonctionnement des subnet routers et exit nodes.
+- L'absence de noeuds bloqués inattendus.
+
+## Fonctionnement au quotidien
+
+Les appareils déjà correctement signés restent autorisés. Les opérations suivantes ne nécessitent normalement pas de nouvelle signature :
+
+- Redémarrage d'un appareil.
+- Mise à jour de Tailscale.
+- Changement de réseau Wi-Fi ou d'adresse IP locale.
+- Arrêt temporaire des appareils signataires.
+- Rotation normale des clés.
+
+Une réinstallation entraînant la perte des clés locales peut nécessiter une nouvelle signature.
+
+## Ajouter un nouvel appareil
+
+Lorsqu'un nouvel appareil rejoint le Tailnet :
+
+1. Installer Tailscale et s'authentifier normalement.
+2. Identifier l'appareil dans la console d'administration.
+3. Récupérer la commande de signature proposée.
+4. Exécuter cette commande depuis un signataire de confiance.
+5. Vérifier que l'appareil peut communiquer avec le Tailnet.
+
+Exemple de commande :
+
+```bash
+tailscale lock sign nodekey:XXX tlpub:YYY
+```
+
+Toujours utiliser les paramètres réellement fournis par Tailscale et vérifier l'identité de l'appareil avant de le signer.
+
+## Désactiver Tailnet Lock en cas de problème
+
+Si nécessaire, utiliser un secret de désactivation sauvegardé :
+
+```bash
+tailscale lock disable <disablement-secret>
+```
+
+Cette opération désactive **globalement** Tailnet Lock. Elle ne doit être effectuée qu'en cas de nécessité.
+
+Ne pas confondre cette opération avec une désactivation locale ou la suppression administrative d'un appareil.
+
+## Monitoring depuis Jeedom
+
+Le plugin Tailscale surveille automatiquement l'état de Tailnet Lock en lecture seule.
+
+### Onglet Tailnet Lock
+
+Dans la **console d'administration** du plugin (page Administration → onglet Tailnet Lock), vous retrouvez :
+
+| Information | Description |
+| --- | --- |
+| **Tailnet Lock** | Activé / Désactivé / Non signé / Indisponible |
+| **Signature locale** | Le noeud Jeedom est-il correctement signé |
+| **Signataire de confiance** | Le noeud Jeedom est-il un signataire autorisé |
+| **Clés de confiance** | Nombre de clés de signature enregistrées |
+| **Pairs bloqués** | Nombre d'appareils bloqués (non signés) |
+| **Clé publique locale** | Clé TKA du noeud Jeedom |
+
+Les sections détaillées affichent la liste des **clés de signature de confiance**, des **pairs signés** et des **pairs bloqués**.
+
+### Commandes Jeedom
+
+8 commandes info sont disponibles sur l'équipement self, exploitables dans les scénarios :
+
+| Commande | Type | Description |
+| --- | --- | --- |
+| `lock_enabled` | Binaire | Tailnet Lock activé |
+| `lock_node_signed` | Binaire | Signature valide du noeud local |
+| `lock_is_signer` | Binaire | Noeud local signataire de confiance |
+| `lock_trusted_count` | Numérique | Nombre de clés de confiance |
+| `lock_blocked_count` | Numérique | Nombre de pairs bloqués |
+| `lock_public_key` | Texte | Clé publique TKA locale |
+| `lock_health` | Binaire | Santé globale (activé + signé + aucun bloqué) |
+| `lock_status` | Texte | État détaillé (active / disabled / unsigned / unsupported / unavailable / error) |
+
+### Notifications
+
+Lorsqu'un appareil non signé est bloqué par Tailnet Lock, le plugin envoie automatiquement :
+
+- Une alerte dans le **centre de messages Jeedom**.
+- Un message via la **commande de notification configurée** (Telegram, ntfy, etc.) si elle est définie dans **Configuration → Notifications**.
+
+L'anti-spam limite les alertes à une par appareil bloqué par heure.
+
+**Exemple de scénario** — Déclencher une action lorsque `lock_blocked_count` passe de 0 à une valeur supérieure.

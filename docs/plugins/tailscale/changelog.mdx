@@ -4,6 +4,17 @@ hide_title: true
 sidebar_position: 99
 ---
 
+## 0.8 — 2026-12-29
+
+### Nouveautés
+
+* **Tailnet Lock (monitoring)** : nouvel onglet dans la console d'administration affichant l'état de Tailnet Lock — statut, signature locale, clés de confiance, pairs signés et pairs bloqués (lecture seule)
+* **8 commandes info Tailnet Lock** sur l'équipement self : `lock_enabled`, `lock_node_signed`, `lock_is_signer`, `lock_trusted_count`, `lock_blocked_count`, `lock_public_key`, `lock_health`, `lock_status` — exploitables dans les scénarios
+* **Alertes appareil non signé** : notification automatique dans le centre de messages Jeedom lorsqu'un pair est bloqué par Tailnet Lock (anti-spam 1h par pair)
+* **Commande de notification configurable** : nouvelle section « Notifications » dans la configuration du plugin pour envoyer les alertes Tailnet Lock vers une commande action/message (Telegram, ntfy, etc.) en plus du centre de messages
+
+---
+
 ## 0.7 — 2026-12-04
 
 ### Nouveautés
