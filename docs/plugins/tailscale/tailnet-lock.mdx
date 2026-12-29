@@ -122,6 +122,20 @@ Lors de l'initialisation, Tailscale génère des secrets de désactivation (gén
 
 ## Vérifier l'activation
 
+### Depuis la console d'administration Jeedom
+
+Ouvrir la page **Administration** du plugin Tailscale → onglet **Tailnet Lock**. Toutes les informations de vérification y sont accessibles :
+
+- **Tailnet Lock** : doit indiquer « Activé ».
+- **Signature locale** : le noeud Jeedom est correctement signé.
+- **Signataire de confiance** : le noeud Jeedom est un signataire autorisé (si sélectionné).
+- **Clés de confiance** : nombre de clés de signature enregistrées.
+- **Pairs bloqués** : doit être à 0 (aucun appareil bloqué inattendu).
+
+Les sections détaillées affichent la liste des clés de signature, des pairs signés et des pairs bloqués.
+
+### Depuis la ligne de commande (optionnel)
+
 Depuis Windows :
 
 ```powershell
@@ -140,13 +154,7 @@ Le résultat doit notamment indiquer :
 Tailnet Lock is ENABLED.
 ```
 
-Vérifier également :
-
-- La validité de la signature du noeud local.
-- La présence des clés de signature de confiance.
-- L'accessibilité des appareils existants.
-- Le fonctionnement des subnet routers et exit nodes.
-- L'absence de noeuds bloqués inattendus.
+Vérifier également l'accessibilité des appareils existants et le fonctionnement des subnet routers et exit nodes.
 
 ## Fonctionnement au quotidien
 

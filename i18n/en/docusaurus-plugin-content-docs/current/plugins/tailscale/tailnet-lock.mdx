@@ -122,6 +122,20 @@ During initialization, Tailscale generates disablement secrets (typically 10 dep
 
 ## Verify activation
 
+### From the Jeedom admin console
+
+Open the Tailscale plugin **Administration** page → **Tailnet Lock** tab. All verification information is available there:
+
+- **Tailnet Lock**: should indicate "Enabled".
+- **Local signature**: the Jeedom node is properly signed.
+- **Trusted signer**: the Jeedom node is an authorized signer (if selected).
+- **Trusted keys**: number of registered signing keys.
+- **Blocked peers**: should be 0 (no unexpected blocked devices).
+
+Detailed sections display the list of signing keys, signed peers and blocked peers.
+
+### From the command line (optional)
+
 From Windows:
 
 ```powershell
@@ -140,13 +154,7 @@ The output should indicate:
 Tailnet Lock is ENABLED.
 ```
 
-Also verify:
-
-- The local node signature is valid.
-- Trusted signing keys are present.
-- Existing devices are accessible.
-- Subnet routers and exit nodes are working.
-- No unexpected blocked nodes.
+Also verify that existing devices are accessible and that subnet routers and exit nodes are working.
 
 ## Day-to-day operation
 
