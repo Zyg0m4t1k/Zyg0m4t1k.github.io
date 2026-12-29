@@ -1,0 +1,178 @@
+---
+slug: tailscale-tailnet-lock-coffre-fort
+title: "Tailnet Lock : faire de votre réseau Jeedom un coffre-fort"
+authors: zyg0m4t1k
+tags: [jeedom, tailscale, securite, domotique]
+description: "Tentatives d'intrusion, bots, ports ouverts : comment Tailnet Lock et quelques bonnes pratiques transforment votre réseau domotique en coffre-fort."
+image: /img/blog/tailscale-tailnet-lock-coffre-fort.svg
+---
+
+Ces dernières semaines, plusieurs utilisateurs Jeedom ont signalé des **tentatives d'intrusion** sur leurs installations : scans de ports, requêtes suspectes, tentatives de brute-force sur l'interface web.
+
+Le constat est toujours le même : un Jeedom accessible depuis Internet, même derrière un reverse proxy, reste une cible potentielle.
+
+Dans un contexte où les failles de sécurité se multiplient et où les bots automatisés scannent en permanence les plages d'adresses publiques, **réduire la surface d'exposition n'est plus une option, c'est une nécessité**.
+
+Avec la version **0.8 du plugin Tailscale**, une nouvelle couche de protection est disponible : **Tailnet Lock**.
+
+<!--truncate-->
+
+---
+
+## Le problème : un Jeedom exposé, c'est un Jeedom ciblé
+
+Que vous utilisiez un DNS dynamique, une redirection de ports ou un reverse proxy, le résultat est le même : votre serveur Jeedom est joignable depuis n'importe où sur Internet.
+
+Cela signifie que **n'importe qui** peut :
+
+- Scanner vos ports ouverts.
+- Tenter des attaques par dictionnaire sur votre page de connexion.
+- Exploiter une faille PHP, Apache ou d'un plugin avant que vous n'ayez appliqué le correctif.
+- Cibler votre installation via des bots automatisés qui ne dorment jamais.
+
+Et si votre box n'est pas configurée correctement côté IPv6, vous pourriez même être exposé **sans le savoir**.
+
+---
+
+## La première ligne de défense : supprimer l'accès public
+
+J'en parlais déjà dans un [précédent article](/blog/jeedom-securite-tailscale-php) : la meilleure protection, c'est de **ne pas exposer Jeedom sur Internet**.
+
+Avec Tailscale :
+
+- **Aucun port ouvert** sur votre box/routeur.
+- **Aucun DNS public** pointant vers votre Jeedom.
+- **Aucun reverse proxy** à maintenir et sécuriser.
+- Accès distant uniquement via le **réseau privé Tailscale** (WireGuard).
+
+Seuls les appareils authentifiés sur votre Tailnet peuvent atteindre votre Jeedom. Les bots, les scans et les attaques opportunistes n'ont tout simplement **aucun chemin** pour y accéder.
+
+---
+
+## La deuxième ligne : Tailnet Lock
+
+Supprimer l'accès public, c'est bien. Mais que se passe-t-il si quelqu'un compromet votre compte Tailscale, ou si le serveur de coordination de Tailscale est lui-même compromis ?
+
+C'est exactement le scénario contre lequel **Tailnet Lock** protège.
+
+### Comment ça fonctionne
+
+Tailnet Lock ajoute une **vérification cryptographique** à chaque appareil de votre réseau :
+
+1. Vous désignez des **appareils signataires** (votre PC, un Raspberry Pi, un serveur...).
+2. Chaque nouvel appareil qui rejoint le Tailnet doit être **signé** par l'un de ces signataires.
+3. Un appareil non signé est **automatiquement bloqué** — il ne peut communiquer avec aucun autre appareil du réseau.
+
+Même si un attaquant obtient vos identifiants Tailscale, il ne pourra pas ajouter un appareil espion à votre réseau sans la signature d'un de vos appareils physiques.
+
+**C'est le principe du coffre-fort** : même avec la clé de l'immeuble, on n'entre pas sans la combinaison.
+
+### Ce que surveille le plugin
+
+Le plugin Tailscale **v0.8** surveille Tailnet Lock en temps réel depuis Jeedom :
+
+- **État de Tailnet Lock** : activé, désactivé, non signé...
+- **Signature du noeud Jeedom** : votre Jeedom est-il correctement signé ?
+- **Clés de confiance** : combien de signataires sont enregistrés ?
+- **Appareils bloqués** : des appareils non signés tentent-ils de rejoindre le réseau ?
+
+Et surtout : si un appareil non signé est détecté, le plugin envoie automatiquement une **notification** (centre de messages Jeedom + commande configurable type Telegram ou ntfy).
+
+Vous êtes alerté immédiatement si quelqu'un tente de s'infiltrer.
+
+---
+
+## Éviter Funnel : ne pas rouvrir ce qu'on a fermé
+
+Le plugin Tailscale propose la fonctionnalité **Funnel**, qui permet d'exposer un service sur Internet via un tunnel Tailscale.
+
+C'est un outil puissant pour des cas précis (partager temporairement un service, webhook...), mais il faut être lucide : **activer Funnel sur Jeedom revient à rendre votre installation accessible publiquement**.
+
+Exactement ce qu'on cherche à éviter.
+
+:::caution À retenir
+**Serve** (accès privé via le Tailnet) = bonne pratique.
+**Funnel** (accès public via Internet) = à réserver aux cas où l'exposition est volontaire et maîtrisée. Ne jamais l'activer "par confort" sur Jeedom.
+:::
+
+Si vous avez besoin d'un accès distant à Jeedom, **Tailscale seul suffit**. Funnel n'est pas nécessaire pour cet usage.
+
+---
+
+## Checklist : transformer votre réseau en coffre-fort
+
+Voici les mesures concrètes pour sécuriser votre installation :
+
+### 1. Supprimer les accès publics
+
+- [ ] Aucun port redirigé vers Jeedom sur le routeur.
+- [ ] Aucun DNS public pointant vers Jeedom.
+- [ ] Reverse proxy supprimé ou limité au réseau local.
+- [ ] Vérifier qu'aucun service n'est exposé en IPv6 involontairement.
+
+### 2. Passer par Tailscale
+
+- [ ] Tailscale installé et configuré via le plugin.
+- [ ] Accès distant uniquement via l'adresse Tailscale ou MagicDNS.
+- [ ] Appareils autorisés vérifiés dans la console Tailscale.
+
+### 3. Activer Tailnet Lock
+
+- [ ] Au moins deux appareils signataires désignés.
+- [ ] Tailnet Lock activé depuis un appareil signataire.
+- [ ] Secrets de désactivation **sauvegardés à plusieurs endroits indépendants**.
+- [ ] Vérification depuis l'onglet Tailnet Lock du plugin.
+
+### 4. Ne pas exposer via Funnel
+
+- [ ] Funnel désactivé sur Jeedom (sauf besoin explicite et temporaire).
+- [ ] Utiliser Serve (privé) si un accès HTTPS interne est nécessaire.
+
+### 5. Maintenir les mises à jour
+
+- [ ] Jeedom, PHP, plugins et Tailscale à jour.
+- [ ] Surveiller les annonces de sécurité.
+
+---
+
+## Les secrets de désactivation : ne pas les négliger
+
+Un point crucial souvent sous-estimé : lors de l'activation de Tailnet Lock, Tailscale génère des **secrets de désactivation**. Un seul suffit pour désactiver globalement Tailnet Lock en cas de perte de tous les signataires.
+
+**Si vous perdez tous vos signataires ET tous vos secrets, vous perdez le contrôle de votre réseau.**
+
+Sauvegardez-les :
+
+- Dans un **gestionnaire de mots de passe** (Bitwarden, 1Password, KeePass...).
+- Sur une **copie chiffrée indépendante** (clé USB chiffrée, coffre numérique distinct).
+- Éventuellement sur **papier**, dans un endroit physiquement sécurisé.
+- **Jamais** dans la config du plugin, dans les logs, dans un scénario, dans un dépôt Git ou dans un mail.
+
+La documentation complète est disponible dans la [page dédiée Tailnet Lock](/docs/plugins/tailscale/tailnet-lock/).
+
+---
+
+## Conclusion : chaque couche compte
+
+La sécurité d'une installation domotique ne repose jamais sur un seul mécanisme. C'est l'empilement de protections qui fait la différence :
+
+| Couche | Protection |
+| --- | --- |
+| **Pas de port ouvert** | Invisible depuis Internet |
+| **Tailscale** | Accès distant chiffré, réservé aux appareils autorisés |
+| **Tailnet Lock** | Vérification cryptographique de chaque appareil |
+| **Mises à jour** | Correction des failles connues |
+| **Pas de Funnel** | Pas de réouverture involontaire |
+
+Chaque couche réduit la surface d'attaque. Ensemble, elles transforment votre réseau domotique en un véritable coffre-fort.
+
+**Les tentatives d'intrusion ne s'arrêteront pas. Autant faire en sorte qu'elles ne trouvent rien à attaquer.**
+
+---
+
+### Pour aller plus loin
+
+- [Documentation Tailnet Lock — Plugin Tailscale](/docs/plugins/tailscale/tailnet-lock/)
+- [Sécuriser Jeedom : pourquoi j'ai abandonné les accès publics](/blog/jeedom-securite-tailscale-php)
+- [Plugin Tailscale sur le Market Jeedom](https://market.jeedom.com/index.php?v=d&p=market_display&id=4681)
+- [Site officiel Tailscale](https://tailscale.com/)

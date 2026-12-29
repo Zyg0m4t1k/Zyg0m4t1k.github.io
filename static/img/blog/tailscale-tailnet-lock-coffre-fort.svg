@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0f1a"/>
+      <stop offset="100%" stop-color="#0d1f33"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="vault-body" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1a2e44"/>
+      <stop offset="100%" stop-color="#0f1d2e"/>
+    </linearGradient>
+    <linearGradient id="dial-ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow-sm">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow-red">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bg)"/>
+
+  <!-- Subtle grid -->
+  <g opacity="0.04" stroke="#10b981" stroke-width="1" fill="none">
+    <line x1="0" y1="105" x2="1200" y2="105"/>
+    <line x1="0" y1="210" x2="1200" y2="210"/>
+    <line x1="0" y1="315" x2="1200" y2="315"/>
+    <line x1="0" y1="420" x2="1200" y2="420"/>
+    <line x1="0" y1="525" x2="1200" y2="525"/>
+    <line x1="150" y1="0" x2="150" y2="630"/>
+    <line x1="300" y1="0" x2="300" y2="630"/>
+    <line x1="450" y1="0" x2="450" y2="630"/>
+    <line x1="600" y1="0" x2="600" y2="630"/>
+    <line x1="750" y1="0" x2="750" y2="630"/>
+    <line x1="900" y1="0" x2="900" y2="630"/>
+    <line x1="1050" y1="0" x2="1050" y2="630"/>
+  </g>
+
+  <!-- Decorative circles -->
+  <circle cx="910" cy="300" r="250" fill="none" stroke="#10b981" stroke-width="1" opacity="0.04"/>
+  <circle cx="910" cy="300" r="185" fill="none" stroke="#10b981" stroke-width="1" opacity="0.06"/>
+
+  <!-- Vault door (rounded rect) -->
+  <g filter="url(#glow)">
+    <rect x="790" y="145" width="240" height="310" rx="18" fill="url(#vault-body)" stroke="#10b981" stroke-width="2.5"/>
+    <!-- Inner border -->
+    <rect x="805" y="160" width="210" height="280" rx="12" fill="none" stroke="#10b981" stroke-width="1" opacity="0.2"/>
+  </g>
+
+  <!-- Vault dial (combination lock) -->
+  <g filter="url(#glow-sm)">
+    <!-- Outer ring -->
+    <circle cx="910" cy="280" r="58" fill="none" stroke="url(#dial-ring)" stroke-width="3"/>
+    <!-- Tick marks -->
+    <g stroke="#34d399" stroke-width="1.5" opacity="0.6">
+      <line x1="910" y1="225" x2="910" y2="235"/>
+      <line x1="910" y1="325" x2="910" y2="335"/>
+      <line x1="855" y1="280" x2="865" y2="280"/>
+      <line x1="955" y1="280" x2="965" y2="280"/>
+      <!-- Diagonal ticks -->
+      <line x1="869" y1="239" x2="876" y2="246"/>
+      <line x1="951" y1="239" x2="944" y2="246"/>
+      <line x1="869" y1="321" x2="876" y2="314"/>
+      <line x1="951" y1="321" x2="944" y2="314"/>
+    </g>
+    <!-- Inner circle -->
+    <circle cx="910" cy="280" r="40" fill="#0d1a28" stroke="#10b981" stroke-width="1.5" opacity="0.8"/>
+    <!-- Keyhole -->
+    <circle cx="910" cy="273" r="7" fill="none" stroke="#34d399" stroke-width="2"/>
+    <rect x="907" y="273" width="6" height="14" rx="2" fill="#34d399" opacity="0.8"/>
+  </g>
+
+  <!-- Vault handle bars -->
+  <g stroke="#10b981" stroke-width="3" stroke-linecap="round" opacity="0.7">
+    <line x1="850" y1="380" x2="970" y2="380"/>
+    <line x1="850" y1="395" x2="970" y2="395"/>
+  </g>
+
+  <!-- Mesh network nodes inside vault (devices connected, trusted) -->
+  <g filter="url(#glow-sm)">
+    <!-- Node links -->
+    <line x1="860" y1="195" x2="910" y2="210" stroke="#06b6d4" stroke-width="1.5" opacity="0.5"/>
+    <line x1="960" y1="195" x2="910" y2="210" stroke="#06b6d4" stroke-width="1.5" opacity="0.5"/>
+    <line x1="860" y1="195" x2="960" y2="195" stroke="#06b6d4" stroke-width="1" opacity="0.3"/>
+    <!-- Nodes with checkmarks -->
+    <circle cx="860" cy="195" r="10" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+    <path d="M855,195 l3,4 l7,-8" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="960" cy="195" r="10" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+    <path d="M955,195 l3,4 l7,-8" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="910" cy="210" r="8" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+    <path d="M906,210 l2,3 l5,-6" fill="none" stroke="#34d399" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Blocked intruder attempts (outside vault) -->
+  <g filter="url(#glow-red)" opacity="0.8">
+    <!-- Top right -->
+    <line x1="1120" y1="180" x2="1045" y2="210" stroke="#ef4444" stroke-width="2" stroke-dasharray="6,4"/>
+    <circle cx="1045" cy="210" r="10" fill="#7f1d1d" stroke="#ef4444" stroke-width="2"/>
+    <line x1="1039" y1="204" x2="1051" y2="216" stroke="#ef4444" stroke-width="2.5"/>
+    <line x1="1051" y1="204" x2="1039" y2="216" stroke="#ef4444" stroke-width="2.5"/>
+    <!-- Middle right -->
+    <line x1="1120" y1="300" x2="1045" y2="300" stroke="#ef4444" stroke-width="2" stroke-dasharray="6,4"/>
+    <circle cx="1045" cy="300" r="10" fill="#7f1d1d" stroke="#ef4444" stroke-width="2"/>
+    <line x1="1039" y1="294" x2="1051" y2="306" stroke="#ef4444" stroke-width="2.5"/>
+    <line x1="1051" y1="294" x2="1039" y2="306" stroke="#ef4444" stroke-width="2.5"/>
+    <!-- Bottom right -->
+    <line x1="1120" y1="400" x2="1045" y2="375" stroke="#ef4444" stroke-width="2" stroke-dasharray="6,4"/>
+    <circle cx="1045" cy="375" r="10" fill="#7f1d1d" stroke="#ef4444" stroke-width="2"/>
+    <line x1="1039" y1="369" x2="1051" y2="381" stroke="#ef4444" stroke-width="2.5"/>
+    <line x1="1051" y1="369" x2="1039" y2="381" stroke="#ef4444" stroke-width="2.5"/>
+  </g>
+
+  <!-- Internet label -->
+  <text x="1120" y="160" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13" fill="#ef4444" text-anchor="middle" opacity="0.9" font-weight="600">Internet</text>
+
+  <!-- "LOCKED" badge on vault -->
+  <g transform="translate(856, 420)">
+    <rect x="0" y="0" width="108" height="26" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+    <text x="54" y="18" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#34d399">TAILNET LOCK</text>
+  </g>
+
+  <!-- Left accent bar -->
+  <rect x="80" y="80" width="4" height="470" fill="url(#accent)" rx="2" opacity="0.7"/>
+
+  <!-- Text content -->
+  <text x="120" y="165" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="18" fill="#34d399" font-weight="600" letter-spacing="3" text-anchor="start">JEEDOM · TAILSCALE</text>
+
+  <text x="120" y="250" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="46" fill="#f0f9ff" font-weight="800" text-anchor="start">Faire de votre</text>
+  <text x="120" y="310" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="46" fill="#f0f9ff" font-weight="800" text-anchor="start">réseau un</text>
+  <text x="120" y="370" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="46" fill="#34d399" font-weight="800" text-anchor="start">coffre-fort</text>
+
+  <text x="120" y="420" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="19" fill="#6ee7b7" font-weight="400" text-anchor="start">Tailnet Lock · Zéro Funnel · Signatures cryptographiques</text>
+
+  <!-- Tags -->
+  <g transform="translate(120, 455)">
+    <rect x="0" y="0" width="118" height="30" rx="8" fill="#064e3b" opacity="0.85" stroke="#10b981" stroke-width="1"/>
+    <text x="59" y="20" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13" text-anchor="middle" fill="#6ee7b7">Tailnet Lock</text>
+  </g>
+  <g transform="translate(252, 455)">
+    <rect x="0" y="0" width="94" height="30" rx="8" fill="#1e3a8a" opacity="0.85" stroke="#3b82f6" stroke-width="1"/>
+    <text x="47" y="20" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13" text-anchor="middle" fill="#93c5fd">Tailscale</text>
+  </g>
+  <g transform="translate(360, 455)">
+    <rect x="0" y="0" width="94" height="30" rx="8" fill="#14532d" opacity="0.85" stroke="#22c55e" stroke-width="1"/>
+    <text x="47" y="20" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13" text-anchor="middle" fill="#86efac">Sécurité</text>
+  </g>
+  <g transform="translate(468, 455)">
+    <rect x="0" y="0" width="82" height="30" rx="8" fill="#7c2d12" opacity="0.85" stroke="#f97316" stroke-width="1"/>
+    <text x="41" y="20" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13" text-anchor="middle" fill="#fdba74">Jeedom</text>
+  </g>
+
+  <!-- Bottom bar -->
+  <rect x="0" y="590" width="1200" height="40" fill="#060f1a" opacity="0.6"/>
+  <text x="120" y="614" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16" fill="#475569">zyg0m4t1k.github.io</text>
+</svg>
