@@ -1,0 +1,245 @@
+---
+title: "myHome Design Plugin"
+description: "Create visual, multi-page and themed home automation dashboards directly in Jeedom."
+hide_title: true
+---
+
+import PluginHero from '@site/src/components/PluginHero';
+
+<PluginHero
+  pluginId="myhomedesign"
+  title="myHome Design Plugin"
+  description="Create **visual, multi-page and themed** home automation dashboards directly in Jeedom."
+  icon="/img/plugins/myhomedesign_icon.png"
+/>
+
+The **myHome Design** plugin lets you build custom home automation interfaces in Jeedom: multi-room pages, contextual device cards, navigation menus, advanced visual themes and real-time state updates.
+
+It is designed for users who want to go beyond the standard Jeedom dashboard and create a visually consistent, responsive experience accessible from any device.
+
+---
+
+## ✨ Key features
+
+- **Multi-page layouts** — Organize your rooms into separate pages with their own content
+- **10+ visual themes** — Dark Neon, Glass Night, Light Glass, Electric, Warm Amber, etc.
+- **Device cards** — Lights (color, temperature), shutters, thermostat, outlets, security, multimedia, scenarios…
+- **Advanced widgets** — Room summary, global overview, server monitoring, SwissMeteo weather, timeline, log monitor…
+- **Visual editor** — Real-time preview with theme and device selection
+- **Navigation menu** — Configurable position (left, right, top, bottom, hamburger, FAB, hidden)
+- **Real-time polling** — Automatic value updates without page reload
+- **Responsive** — contain/cover/scroll mode, mobile and desktop support
+- **Theme system** — Built-in themes + custom theme creation with ZIP import/export
+- **Command templates** — Apply consistent rendering to all commands of the same generic type
+
+---
+
+## 🔧 Requirements
+
+- Jeedom **4.4** or higher
+- Debian 12 or 13
+- Compatible: Smart, Luna, Atlas, RPi, Docker, DIY, Mobile
+
+No external dependency or daemon required.
+
+---
+
+## 📦 Installation
+
+1. In Jeedom, open **Plugins → Plugin management**
+2. Search for **myHome Design** in the Jeedom Market
+3. Install and activate the plugin
+4. The plugin is immediately operational — no dependencies to install
+
+---
+
+## 🚀 Creating your first layout
+
+### 1. Add a myHome equipment
+
+In **Plugins → Programming → myHome Design**, click **Add a layout**.
+
+Enter the name and parent object, then save.
+
+### 2. Configure the layout
+
+Open the **configuration wheel** (or double-click the equipment).
+
+The **General** tab lets you set:
+
+| Parameter | Description |
+|---|---|
+| **Theme** | Choose from built-in or custom themes |
+| **Menu position** | Left, right, top, bottom, hamburger, FAB, hidden |
+| **Background** | None, solid color or image |
+| **Canvas dimensions** | Width and height in pixels (default 1920×1080) |
+| **Viewport mode** | `contain` (all visible), `cover` (fullscreen), `scroll` (scrollable) |
+| **Responsive** | Enable automatic adaptation for small screens |
+| **Mobile fullscreen** | Hide browser chrome on mobile |
+
+### 3. Create pages
+
+In the **Pages** tab, click **Add a page**.
+
+Each page can be populated in two ways:
+- **Manual** — place cards one by one
+- **Auto (by generic family)** — the plugin scans your devices and automatically generates the corresponding cards (e.g. all lights, all shutters…)
+
+### 4. Access the layout
+
+The layout is displayed in **Home → Design** (standard Jeedom) or via the mobile panel if configured.
+
+---
+
+## 🃏 Device cards
+
+Each card represents a Jeedom device and displays its commands contextually.
+
+### Available cards
+
+| Card | Target devices | Managed commands |
+|---|---|---|
+| **Light** | Bulbs, spots, strips | State, brightness, RGB color, color temperature (Mired/Kelvin) |
+| **Shutter** | Rolling shutters, blinds | Position (%), up/down/stop |
+| **Thermostat** | Thermostats, air conditioners | Current temperature, setpoint, mode, state, humidity, outdoor temp |
+| **Outlet** | Smart plugs | State, power (W), consumption (kWh) |
+| **Security** | Alarms, detectors | Armed, entry, armed entry, alert |
+| **Multimedia** | TV, speakers, boxes | Volume, play/pause, current track |
+| **Scenario** | Jeedom scenarios | Trigger, state |
+| **Status** | Generic sensors | Display any info command |
+| **Universal** | Any device | Flexible card with configurable actions and states |
+| **Room summary** | Jeedom room | Summary of room devices (lights on, shutters open, temperature…) |
+| **Global overview** | Multi-room | Overview of all Jeedom objects |
+| **Server monitoring** | Jeedom / server | CPU, RAM, disk, network |
+| **Log Monitor** | Jeedom logs | Real-time display of a log file |
+| **Timeline** | Jeedom history | Chronology of events |
+| **SwissMeteo weather** | SwissMeteo plugin | Illustrated weather forecasts |
+| **Color zone** | Ambient lighting | Card dedicated to lighting zones with color presets |
+| **Dark Neon Card** | dark_neon theme | Specialized card for the Dark Neon theme |
+| **Notification** | Alerts | Notification display |
+
+### Accent color
+
+Each card supports a customizable **accent color** (CSS variable `--mh-accent`), allowing you to visually differentiate rooms or device types.
+
+---
+
+## 🎨 Theme system
+
+### Built-in themes
+
+| Theme | Style | Mode |
+|---|---|---|
+| **Dark Neon** | Dark, blue/purple neon glows | Dark |
+| **Glass Night** | Frosted glass on dark background | Dark |
+| **Light Glass** | Light glass, minimalist | Light |
+| **Electric** | Vivid electric accents | Dark |
+| **Warm Amber** | Warm amber tones | Dark |
+| **Neon** | Pure, saturated neon | Dark |
+| **Dark Tech** | Dark industrial | Dark |
+| **Core Dark** | Inspired by Jeedom dark theme | Dark |
+| **Core Light** | Inspired by Jeedom light theme | Light |
+| **Jeedom** | Identical to Jeedom theme | Adaptive |
+
+### Create a custom theme
+
+1. In the **Themes** tab, click **Add a theme**
+2. Give it a name and choose a base theme
+3. Edit the CSS variables in the editor
+4. Save
+
+Custom themes can be **exported as ZIP** (theme name + CSS + cards) and **imported** on another Jeedom instance.
+
+---
+
+## 📋 Command templates
+
+**Templates** define how a Jeedom command is rendered in a card.
+
+They are organized by **subtype**:
+
+| Subtype | Available renderings |
+|---|---|
+| `binary` | State badge, button card, LED indicator |
+| `numeric` | Gauge, numeric value, sparkline |
+| `string` | Text, colored label |
+| `action` | Simple button, toggle button |
+| `slider` | Horizontal slider, vertical slider |
+| `color` | Color swatch, palette |
+| `message` | Text field + title |
+
+Each built-in template can be **copied** for customization (HTML + CSS).
+
+---
+
+## 🧩 Custom widgets
+
+The plugin allows you to create **fully custom widgets** in HTML/CSS.
+
+1. Go to the **Widgets** tab
+2. Click **Add a widget**
+3. Select the commands to link
+4. Edit the widget HTML
+
+Custom widgets then appear in the editor palette.
+
+---
+
+## 📱 Mobile support
+
+- The plugin automatically generates a **mobile** version of each layout
+- Configurable fullscreen mode to hide browser bars
+- Mobile-specific card templates for each widget
+- Adaptive menu (hamburger, FAB) on small screens
+
+---
+
+## ⏱️ Real-time updates
+
+Cards update **automatically** without page reload:
+
+- The JS runtime registers commands to monitor during rendering
+- A periodic polling calls `getCmdValues` / `getLiveUpdates` via AJAX
+- Only changed values are updated in the DOM
+
+---
+
+## 🔗 Integrations
+
+- **SwissMeteo** — The weather card uses the SwissMeteo plugin if installed
+- **Jeedom scenarios** — Direct trigger from scenario cards
+- **Generic types** — The associated card is automatically chosen based on the command's `generic_type`
+
+---
+
+## 🛠️ Troubleshooting
+
+### The layout does not display
+
+- Check that the equipment is **enabled** and **visible**
+- Check that the associated Jeedom planHeader was created (General tab → Create design button)
+
+### Values do not update
+
+- Check the commands linked to the cards (they must be **info** commands)
+- Temporarily disable browser cache (Ctrl+Shift+R)
+
+### A card is empty
+
+- Check that the generic types of the commands match the expected card type
+- Reconfigure the card from the equipment configuration modal
+
+---
+
+## 📖 Tab documentation
+
+The configuration of a myHome project is organized into six tabs (documentation in French):
+
+| Tab | Description |
+|---|---|
+| [General](./onglet-general) | Theme, background, Jeedom canvas, viewport, per-user theme |
+| [Pages](./onglet-pages) | Page management, positions, z-index |
+| [Theme](./onglet-theme) | CSS variable editor for the active theme |
+| [Palette](./onglet-palette) | Add cards, templates, widgets and menus to pages |
+| [Menu](./onglet-menu) | Position, style, logo and navigation entries |
+| [Preview](./onglet-edition) | Visual editor, alignment tools, per-tile CSS |
