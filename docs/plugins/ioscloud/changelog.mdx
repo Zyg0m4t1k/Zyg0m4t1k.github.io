@@ -5,6 +5,11 @@ sidebar_position: 99
 ---
 
 
+## 2026-12-31
+
+- Correction des fausses notifications de batterie à 0% : l'API Apple Find My renvoie parfois un niveau de batterie invalide (0 ou négatif) lorsque la donnée est temporairement indisponible ; ces valeurs sont maintenant ignorées
+- Mise à jour de la librairie iCloudPy : ajout du header `X-Apple-Frame-Id` requis par Apple et retry automatique du handshake SRP sur erreur transitoire -900007
+
 ## 2026-11-13
 
 - Correction d'un appel incorrect à `updateGeofenceValues` (méthode d'instance appelée en statique)
