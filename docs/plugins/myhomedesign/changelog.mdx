@@ -6,6 +6,21 @@ sidebar_position: 99
 
 ## 2027-01-02
 
+### Menu — nouveaux styles Dock et Squircle
+- **Dock** : indicateur glissant animé derrière l'onglet actif, avec halo lumineux et transition élastique. L'indicateur suit les changements de taille et de position via `ResizeObserver`.
+- **Squircle** : icônes encadrées dans des carrés arrondis avec faisceau rotatif conic-gradient sur l'élément actif, effet de survol avec reflet glissant et mise à l'échelle.
+- Les 6 styles (classique, boutons, capsules, souligné, dock, squircle) sont disponibles pour le **menu principal** et les **zones menu autonomes**.
+
+### Menu principal — configurateur intégré
+- Nouveau bouton **Configurer le menu** dans l'onglet Menu du projet : ouvre le dialogue de personnalisation avec aperçu live en iframe.
+- Réglages disponibles : style, affichage (icônes/texte/les deux), position de l'icône, alignement, taille icône/police, espacement, opacité, bordure.
+- Réorganisation des boutons par drag & drop, personnalisation du libellé, de l'icône et de l'image par entrée.
+- Le logo du menu (icône, titre, sous-titre) est affiché dans l'aperçu.
+
+### Bouton hamburger thémé
+- Le bouton ☰ des menus repliables hérite désormais de la couleur d'accent et des surfaces du thème actif, avec bordure teintée, halo au survol et transition.
+- Le rendu est cohérent entre le Design en consultation et l'aperçu dans l'éditeur visuel.
+
 ### Nouveaux widgets — Switch Dial et Slider Dial
 - **Switch Dial** : interrupteur circulaire adaptatif ON/OFF avec icône animée (sensor library), thème hérité ou forcé, labels ON/OFF personnalisables, fond transparent.
 - **Slider Dial** : variateur circulaire avec cadran, interrupteur intégré, présélections, limites min/max/step, inversion du sens, extinction à zéro. Hérite de Switch Dial.

@@ -7,6 +7,8 @@ description: "Ajouter des éléments à une page myHome : cards d'équipements, 
 
 L'onglet **Palette** est le catalogue des éléments disponibles pour peupler les pages du projet. Il regroupe les cards d'équipements, les commandes templateées, les widgets Tools et les menus de navigation.
 
+Chaque projet stocke sa propre **palette** : la liste des commandes et équipements qui lui sont assignés. Cela permet de filtrer les éléments par projet et de garder une vue claire sur ce qui est utilisé.
+
 ---
 
 ## Workflow
@@ -16,6 +18,31 @@ L'onglet **Palette** est le catalogue des éléments disponibles pour peupler le
 3. Cliquez sur **Ajouter les éléments sélectionnés**.
 
 Les équipements et commandes sont ajoutés au Design Jeedom de la page cible. Repositionnez-les ensuite dans **Édition** ou directement dans le Design Jeedom. Les équipements de menu autonomes sont placés dans le Design racine.
+
+---
+
+## Gestion de la palette
+
+Trois boutons permettent de gérer les éléments assignés au projet :
+
+| Bouton | Action |
+|---|---|
+| **Synchroniser la palette** | Parcourt toutes les pages du projet et reconstruit la palette à partir des éléments effectivement placés (commandes, équipements, zones modales, tiroirs, carousels). |
+| **Ajouter à la palette** | Ajoute les éléments cochés à la palette du projet courant. |
+| **Retirer de la palette** | Retire les éléments cochés de la palette du projet courant. |
+
+Le filtre **Afficher** permet de visualiser les éléments selon leur appartenance :
+
+| Filtre | Affiche |
+|---|---|
+| **Projet courant** | Éléments assignés à ce projet |
+| **Non assignés** | Éléments qui ne sont assignés à aucun projet |
+| **Tous les projets** | Tous les éléments sans filtre |
+| **Par projet** | Éléments assignés à un projet spécifique |
+
+:::tip
+Quand l'assistant de création (wizard) crée des éléments, ils sont automatiquement ajoutés à la palette du projet. De même, les éléments placés sur une page via l'éditeur visuel sont ajoutés à la palette.
+:::
 
 ---
 

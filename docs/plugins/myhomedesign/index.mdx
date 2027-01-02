@@ -37,7 +37,7 @@ Il s'adresse aux utilisateurs souhaitant aller au-delà du dashboard Jeedom stan
 - **Cartes d'équipements** — Lumières (couleur, température), volets, thermostat, prises, sécurité, multimédia, scénarios…
 - **Widgets avancés** — Résumé de pièce, aperçu global, monitoring serveur, station météo, météo SwissMétéo, thermostat cadran, switch dial, slider dial, timeline, log monitor, plan interactif, zone modale, zone tiroir, zone menu…
 - **Éditeur visuel** — Ajout d'éléments, commandes, zones, textes, liens et images/caméras. Déplacement, alignement, CSS par tuile et raccourci Ctrl+S
-- **Menu de navigation** — Barre configurable à gauche, à droite, en haut ou en bas
+- **Menu de navigation** — Barre configurable à gauche, à droite, en haut ou en bas, avec 6 styles visuels (classique, boutons, capsules, souligné, dock, squircle)
 - **Mise à jour des états** — Mise à jour automatique des valeurs sans rechargement de page
 - **Affichage adaptatif** — Mise à l’échelle du Design en mode Contain ou Cover
 - **Système de thèmes** — Thèmes intégrés + création de thèmes personnalisés, attribution par utilisateur et export ZIP
@@ -111,7 +111,7 @@ Chaque carte représente un équipement Jeedom et affiche ses commandes de faço
 | **Zone modale** | Décoration / navigation | Bouton ouvrant une fenêtre personnalisable aux couleurs du thème |
 | **Zone carousel** | Décoration / navigation | Zone multi-slides avec contenu positionnable, en-tête auto, dots, flèches et direction configurable |
 | **Zone tiroir** | Décoration / navigation | Zone avec tiroir coulissant (droite, gauche, haut, bas), dimensions et opacité indépendantes |
-| **Zone menu** | Navigation | Menu autonome avec boutons personnalisables, 4 styles visuels, liens vers des Designs externes, panneaux liés et redimensionnement adaptatif |
+| **Zone menu** | Navigation | Menu autonome avec boutons personnalisables, 6 styles visuels, liens vers des Designs externes, panneaux liés et redimensionnement adaptatif |
 | **Plan interactif** | Plans d'étages | Carousel multi-étages avec icônes d'équipements, zones lumineuses, jour/nuit, commandes temps réel et 4 modes d'adaptation des images |
 | **Dark Neon Card** | Thème dark_neon | Carte spécialisée pour le thème Dark Neon |
 | **Notification** | Alertes | Affichage de notifications |
@@ -210,7 +210,7 @@ Menu de navigation **autonome** que vous placez librement sur une page, indépen
 |---|---|
 | Orientation | Horizontal, vertical ou grille |
 | Affichage | Icône + texte, icône seule ou texte seul |
-| Style | Classique, boutons, capsules (pill) ou souligné (line) |
+| Style | Classique, boutons, capsules (pill), souligné (line), dock ou squircle |
 | Position de l'icône | À gauche, au-dessus ou à droite du texte (visible en mode icône + texte) |
 | Alignement du contenu | Automatique, gauche, centre ou droite |
 | Redimensionnement | Adaptatif (icônes et texte s'ajustent via container queries) ou fixe |
