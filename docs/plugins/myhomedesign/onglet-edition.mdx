@@ -134,9 +134,14 @@ Pour déplacer la fenêtre CSS, maintenez le clic sur son titre et faites-la gli
 Sélectionnez un seul équipement dans **Édition**, puis cliquez sur **CSS de la tuile** pour ouvrir l’éditeur.
 
 1. Choisissez **Tuile entière** ou sélectionnez un sous-élément dans la liste **Sélecteur CSS de l’élément**. Vous pouvez aussi cliquer sur **Sélectionner un élément**, puis cliquer sur la partie à modifier dans l’aperçu. Le sélecteur généré s’affiche sous la liste.
-2. Pour une retouche sans saisie de CSS, choisissez une propriété de couleur, puis une **Couleur du thème**. Cliquez sur **Appliquer la couleur** pour voir le résultat.
-3. Pour une retouche avancée, saisissez vos déclarations dans le champ CSS. Elles s’appliquent à la cible sélectionnée dans cette tuile.
-4. Cliquez sur **Enregistrer la page** pour conserver la retouche.
+2. Le panneau **Styles calculés de l’élément** (dépliable) affiche les propriétés visuelles actuelles de la cible : couleur, fond, bordure, ombre, opacité, fill/stroke SVG. Cliquez sur une ligne pour l’injecter dans le champ CSS (cliquez à nouveau pour la retirer). Les propriétés déjà présentes dans le champ sont surlignées en bleu.
+3. Pour une retouche par couleur du thème, choisissez une propriété de couleur, puis une **Couleur du thème**. Cliquez sur **Appliquer la couleur** pour voir le résultat. Le bouton **Copier** à côté de la palette copie `var(--mh-xxx)` dans le presse-papier.
+4. Pour une retouche avancée, saisissez vos déclarations dans le champ CSS. Elles s’appliquent à la cible sélectionnée dans cette tuile.
+5. Cliquez sur **Enregistrer la page** pour conserver la retouche.
+
+:::tip
+Pour overrider les styles par défaut de Jeedom sur les éléments de formulaire (`input`, `select`, `textarea`), ajoutez `!important` à vos déclarations CSS. Le plugin utilise un scope renforcé qui garantit la priorité sur le thème Jeedom.
+:::
 
 **Annuler la retouche** rétablit le CSS enregistré de la tuile. **Réinitialiser le CSS** prépare la suppression de ses retouches CSS. Enregistrez la page pour appliquer la réinitialisation.
 

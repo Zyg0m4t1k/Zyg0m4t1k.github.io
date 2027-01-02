@@ -6,6 +6,19 @@ sidebar_position: 99
 
 ## 2027-01-02
 
+### CSS de la tuile — styles calculés et spécificité renforcée
+- **Panneau « Styles calculés »** sous le champ CSS : affiche les propriétés visuelles (couleur, fond, bordure, ombre, opacité, fill/stroke) de l'élément sélectionné, calculées en temps réel via `getComputedStyle`.
+- Chaque ligne est **cliquable** : un clic injecte la propriété dans le champ CSS (toggle ON/OFF), les lignes déjà présentes sont surlignées en bleu.
+- **Bouton Copier** à côté de la palette de couleurs : copie `var(--mh-xxx)` dans le presse-papier pour coller dans le champ CSS.
+- **Spécificité CSS renforcée** : le scope des règles CSS de tuile est boosté (triple `[data-plan-id]`) pour overrider les `!important` du core Jeedom sur les éléments de formulaire (`input`, `select`, `textarea`). Fonctionne dans l'éditeur et sur le Design.
+- Bouton **Tuile entière** affiche désormais son état actif (outline bleu) comme le bouton « Sélectionner dans la tuile ».
+
+### Menu hamburger — ajustements
+- Layout en ligne (icône + texte côté à côté) au lieu de la disposition en colonne.
+- Largeur automatique selon le nombre d'éléments (1 → compact, 2 → moyen, 3+ → large).
+- Icônes et images partagent les mêmes règles entre hamburger et tuile.
+- En mode tuile classique (sans variante), les icônes sont masquées et l'espacement entre boutons est augmenté.
+
 ### Menu — nouveaux styles Dock et Squircle
 - **Dock** : indicateur glissant animé derrière l'onglet actif, avec halo lumineux et transition élastique. L'indicateur suit les changements de taille et de position via `ResizeObserver`.
 - **Squircle** : icônes encadrées dans des carrés arrondis avec faisceau rotatif conic-gradient sur l'élément actif, effet de survol avec reflet glissant et mise à l'échelle.
