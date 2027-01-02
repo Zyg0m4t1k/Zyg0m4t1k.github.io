@@ -75,6 +75,16 @@ sidebar_position: 99
 - Templates sensor.card et measure.card mis à jour avec les nouveaux SVG et styles d'animation.
 - `measureIcon()` dans sensorLibrary : génère l'icône SVG pour les templates measure.card avec option `auto` ou capteur spécifique.
 
+### Éditeur visuel — propriétés visuelles en temps réel
+- Les propriétés **opacité**, **couleur de fond** et **couleur de texte** définies dans le panneau visuel d'un élément sont désormais appliquées en direct sur le canvas de l'éditeur, sans rechargement.
+
+### Fond thème dans l'éditeur
+- Le fond décoratif de chaque thème (dégradés, grille, motifs) s'affiche désormais correctement dans le mode édition du Design. Les sélecteurs CSS des 9 thèmes concernés ont été unifiés pour couvrir le rendu MyHome, l'éditeur et l'aperçu.
+
+### Corrections
+- **Modale « Ajouter des éléments »** : les boutons du bas (Annuler / Ajouter à la page) étaient masqués et inaccessibles, même en agrandissant la fenêtre. Corrigé en supprimant la hauteur forcée à 100 % et en empêchant la compression du footer.
+- **Menu tile** : le masquage des icônes s'applique désormais à toutes les variantes du menu page-panel, pas uniquement à la variante par défaut.
+
 ### Améliorations diverses
 - Wizard : champs largeur/hauteur pour les widgets de type équipement (Switch Dial, Slider Dial) avec validation.
 - Paramètres widget : le champ `sensor` est automatiquement détecté comme sélecteur avec picker, y compris pour les options `auto`.
