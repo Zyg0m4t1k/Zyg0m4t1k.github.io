@@ -156,7 +156,17 @@ Les dimensions du placement (largeur × hauteur en pixels) sont configurables da
 
 **Rotation automatique** — Délai configurable (en secondes) pour défiler les étages. La rotation se met en pause pendant 30 s après une interaction utilisateur et s'arrête si une alerte est active. La navigation (flèches, indicateurs, rotation) est automatiquement masquée pour les carrousels à un seul étage.
 
-**Configuration par zone** — Nom, type, forme, équipement source, commande info, commande action ON/OFF, couleur d'alerte, valeur max (dimmer/volet), inversion d'état, activation de la zone lumineuse, position de l'icône (%).
+**Formats de repère** — Chaque icône de zone peut adopter l'un des trois formats de repère :
+
+| Format | Rendu |
+|---|---|
+| **Cercle** | Icône ronde classique, nom et statut affichés en dessous (défaut) |
+| **Horizontal** | Icône + nom + valeur/statut en ligne, fond semi-transparent |
+| **Badge** | Pilule compacte avec icône et texte, idéal pour les espaces réduits |
+
+Le format est configurable globalement sur le plan et surchargeable par zone. Chaque zone dispose de réglages individuels : taille (25–200 %), opacité du fond (0–100 %), masquer le nom, masquer le statut. Les labels ON/OFF (ex. « Allumée / Éteinte ») sont automatiquement lus depuis la bibliothèque de capteurs.
+
+**Configuration par zone** — Nom, type, forme, équipement source, commande info, commande action ON/OFF, couleur d'alerte, valeur max (dimmer/volet), inversion d'état, activation de la zone lumineuse, position de l'icône (%), format du repère, taille, opacité, visibilité du nom et du statut.
 
 ### Zone modale
 
