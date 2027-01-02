@@ -4,6 +4,96 @@ hide_title: true
 sidebar_position: 99
 ---
 
+## 2027-01-02
+
+### Nouveaux widgets — Switch Dial et Slider Dial
+- **Switch Dial** : interrupteur circulaire adaptatif ON/OFF avec icône animée (sensor library), thème hérité ou forcé, labels ON/OFF personnalisables, fond transparent.
+- **Slider Dial** : variateur circulaire avec cadran, interrupteur intégré, présélections, limites min/max/step, inversion du sens, extinction à zéro. Hérite de Switch Dial.
+- Les deux widgets sont disponibles dans le **wizard**, la **palette** et le **plan interactif** (floorplan). Dimensions personnalisables à la création.
+- Intégration dans le floorplan : choix du widget modale (widget par défaut, Switch Dial ou Slider Dial) pour les zones lumière, variateur et prise.
+
+### Panneaux liés menu ↔ décor
+- Un **menu_zone** peut être lié à une **decor_zone** : les boutons du menu basculent entre des panneaux superposés dans la zone décor, sans navigation de page.
+- Option **Masquer les onglets généraux** : le menu n'affiche que les boutons personnalisés (panneaux locaux), sans les onglets de navigation du projet.
+- Éditeur visuel : clic sur un bouton de menu lié active le panneau correspondant directement dans le canvas. Sélecteur de panneau et bouton « Éditer le panneau » dans la barre latérale.
+- Runtime : `activateMenuPanel()` gère la bascule des panneaux et l'état actif des boutons au chargement et au clic.
+
+### Suppression de projet — gestion des zones orphelines
+- `releaseProjectZones()` remplace `removeVisualZones()` à la suppression d'un projet : les zones décor/couleur non utilisées ailleurs sont supprimées, les autres sont détachées et rattachées au projet qui les contient encore.
+- Les compositions (drawer, carousel, modale) et les menus liés conservent leurs équipements enfants même après suppression du projet propriétaire.
+- `hasOtherZoneUse()` vérifie les placements et palettes avant toute suppression de zone.
+- Suppression d'un élément du plan : la zone n'est plus supprimée si elle est utilisée dans un autre contexte (composition, palette d'un autre projet).
+
+### Sensor library — 20 nouveaux capteurs
+- Catégories ajoutées : **Électricité**, **Mobilité**.
+- Nouveaux capteurs : lumière, volet, prise, ventilateur, interrupteur, chaudière, poêle à granulés, cheminée, bandeau LED, spot, smartphone, WiFi, TV, enceinte, robot tondeuse, portail, garage, vélo électrique, trottinette, voiture électrique.
+- Animations SVG dédiées : rotation ventilateur, flamme cheminée, ondulation chaleur chaudière, scintillement LED, faisceau spot, écran smartphone, ondes WiFi, scan TV, pulsation enceinte.
+- Templates sensor.card et measure.card mis à jour avec les nouveaux SVG et styles d'animation.
+- `measureIcon()` dans sensorLibrary : génère l'icône SVG pour les templates measure.card avec option `auto` ou capteur spécifique.
+
+### Améliorations diverses
+- Wizard : champs largeur/hauteur pour les widgets de type équipement (Switch Dial, Slider Dial) avec validation.
+- Paramètres widget : le champ `sensor` est automatiquement détecté comme sélecteur avec picker, y compris pour les options `auto`.
+- `universalCard` : refactorisé avec constantes `WIDGET` et `ROLES` surchargées par Switch/Slider Dial (héritage propre).
+- Rattachement automatique des zones détachées (`myhome_zone_detached`) lors du placement dans un projet.
+
+## 2027-01-01
+
+### Palette projet centralisée
+- La palette d'éléments (commandes, widgets, cards) est désormais gérée au niveau du projet. Chaque projet stocke la liste de ses éléments assignés, remplaçant l'ancien système de disponibilité par widget.
+- **Boutons de gestion** : Synchroniser la palette, Ajouter à la palette, Retirer de la palette — directement depuis l'onglet Palette.
+- Le filtre d'affichage est simplifié : Projet courant, Non assignés, Tous les projets, ou un projet spécifique.
+
+### Carousel zone — contrôles d'en-tête
+- Nouveau paramètre **En-tête** (auto / visible / masqué) : en mode auto, l'en-tête (titre + dots) n'apparaît qu'à partir de deux slides.
+- Contrôle indépendant des **flèches**, **points de navigation** et **titre** dans l'éditeur de carousel et le plan interactif.
+
+### Compositions — équipements dans les zones
+- Les équipements (tuiles) peuvent désormais recevoir des réglages d'apparence locaux dans les compositions (modale, carousel, drawer) : **opacité du fond** et **masquage du nom**.
+- Le fond de l'équipement s'adapte automatiquement à l'état ON/OFF avec le thème actif.
+- Layout responsive de l'éditeur de slide avec redimensionnement dynamique de la barre d'outils.
+
+### Éditeur visuel
+- **Raccourci Ctrl+S / ⌘S** pour enregistrer la page courante.
+- Le picker d'éléments est alimenté directement par la palette serveur, avec filtre par projet intégré.
+
+## 2026-12-30
+
+### Éditeur visuel
+- **Graphiques intégrés** : ajout et configuration de graphiques directement depuis l'éditeur visuel (menu **Ajouter… → Un graphique**). Sélection des commandes historisées, période, légende, navigateur, sélecteur de période, barre de défilement, échelles Y indépendantes, groupement par unité, fond transparent. Bouton **Configurer le graphique** pour modifier un graphique existant.
+
+### Widgets — redimensionnement adaptatif
+- Les widgets **Ampoule RGB**, **Prise intelligente**, **Volet néon**, **Interrupteur intelligent** et **Thermostat cadran** s'adaptent automatiquement à la taille de leur placement dans le Design via `ResizeObserver`. Les éléments internes (icônes, texte, curseurs, boutons) se redimensionnent proportionnellement grâce à une variable CSS `--unit` calculée dynamiquement.
+
+### Zone menu — refonte complète
+- **Boutons personnalisés** : ajout de boutons libres avec libellé, icône, image et destination (page du projet ou Design Jeedom externe).
+- **Tri par glisser-déposer** : réorganisation des boutons par drag & drop ou boutons ↑/↓ dans le dialogue de configuration. Bouton **Ordre du menu général** pour revenir à l'ordre par défaut.
+- **Surcharge par bouton** : chaque entrée du menu général peut être personnalisée individuellement (libellé, icône, image, destination) sans modifier le menu global.
+- **Liens vers des Designs externes** : un bouton peut pointer vers un Design Jeedom hors du projet (navigation par `plan_id`).
+- **4 styles visuels** : classique, boutons, capsules (pill) et souligné (line), avec rendu adapté à l'orientation (horizontal, vertical, grille).
+- **Position de l'icône** : à gauche, au-dessus ou à droite du texte.
+- **Alignement du contenu** : automatique, gauche, centre ou droite.
+- **Redimensionnement adaptatif** : les icônes et le texte s'adaptent à l'espace disponible grâce aux container queries CSS.
+- **Colonnes et espacement** : nombre de colonnes configurable en mode grille (0 = auto) et espacement entre les boutons (0–32 px).
+- Prévisualisation en temps réel dans l'éditeur visuel pendant la configuration.
+
+### Plan interactif (Floorplan Carousel)
+- **Adaptation des images** : 4 modes d'affichage — image entière (contain), remplir avec recadrage (cover), étirer (stretch) et automatique (hauteur calculée depuis la largeur de l'image). Le ratio de l'image de base est conservé pour les modes contain et cover.
+- **Dimensions du placement** : champs largeur et hauteur dans le dialogue de configuration, enregistrés dans le placement du Design.
+- **Titre masquable** : case à cocher pour afficher ou masquer le titre de l'étage courant.
+- Navigation masquée automatiquement pour les carrousels à un seul étage (flèches, indicateurs et rotation auto désactivés).
+
+### Améliorations widgets
+- **Volet néon** : nouveaux paramètres `show_buttons` et `show_slider` pour masquer les boutons Ouvrir/Stop/Fermer et le curseur de position.
+- **Prise intelligente** : correction des identifiants SVG de gradients (`#id#` → `#uid#`) pour éviter les collisions quand plusieurs prises sont affichées sur la même page. Thème MyHome appliqué via palette CSS plutôt que par classe JS, avec prise en charge des couleurs ON/OFF du thème.
+- **Thermostat cadran** : flamme masquée automatiquement quand l'en-tête est affiché (évite le chevauchement). Classe `td-with-header` pour ajuster le ratio du cadran.
+
+### Zones décoratives
+- **Opacité alpha** : les zones décoratives utilisent un fond transparent avec un pseudo-élément `::before` portant le backdrop-filter et l'opacité. Le curseur d'opacité affiche un pourcentage (0–100 %) et opère en coefficients (0–1).
+- Normalisation automatique des valeurs d'opacité > 1 (division par 100) pour les zones décoratives.
+
+---
+
 ## 2026-12-28
 
 ### Nouveaux widgets
