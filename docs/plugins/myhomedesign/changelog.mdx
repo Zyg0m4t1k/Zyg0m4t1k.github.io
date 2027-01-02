@@ -6,6 +6,15 @@ sidebar_position: 99
 
 ## 2027-01-02
 
+### Compatibilité thème clair / sombre Jeedom
+- Tous les dialogues de l'éditeur visuel (zone, menu, texte, carousel, plan interactif, CSS de la tuile) s'adaptent automatiquement au **thème clair ou sombre de Jeedom**. Les couleurs hardcodées ont été remplacées par des variables CSS du core.
+- La palette d'ajout d'éléments (**Ajouter… → Un élément** et **Des commandes**) utilise désormais le pattern `jeeDialog.dialog()` avec callback pour un affichage correct du titre et du bouton de fermeture.
+- Le panneau **Personnaliser** (palette de widgets) s'adapte au thème : tooltips, checkboxes, formulaires de création et cartes héritent des couleurs du thème actif.
+- Les badges de comptage et les labels d'objet dans le catalogue d'équipements sont désormais lisibles en thème clair.
+
+### Aperçu à la création
+- L'aperçu en temps réel sur le canvas lors de la **création** d'une zone, d'un menu ou d'un texte a été supprimé. L'aperçu n'apparaît plus que lors de la **configuration** d'un élément existant, évitant l'affichage d'un élément fantôme avant validation.
+
 ### CSS de la tuile — styles calculés et spécificité renforcée
 - **Panneau « Styles calculés »** sous le champ CSS : affiche les propriétés visuelles (couleur, fond, bordure, ombre, opacité, fill/stroke) de l'élément sélectionné, calculées en temps réel via `getComputedStyle`.
 - Chaque ligne est **cliquable** : un clic injecte la propriété dans le champ CSS (toggle ON/OFF), les lignes déjà présentes sont surlignées en bleu.
