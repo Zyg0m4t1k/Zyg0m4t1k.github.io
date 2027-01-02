@@ -62,6 +62,7 @@ Le menu déroulant **Ajouter…** dans la barre d’outils propose six types d�
 |---|---|
 | **Un élément** | Ouvre la palette d’équipements et commandes, groupée par objet Jeedom. Sélection multiple par case à cocher, puis **Ajouter à la page**. |
 | **Des commandes** | Parcours détaillé avec filtres par objet, équipement et type de commande (info/action, sous-types). Permet de sélectionner des commandes individuelles. |
+| **Un graphique** | Ajoute un graphique de commandes historisées avec choix de la période, des options d’affichage et de la configuration de chaque série. Voir [Graphiques](#ajouter-un-graphique-depuis-léditeur-visuel). |
 | **Une zone** | Crée une zone de couleur ou un overlay décoratif directement sur la page. Voir [Ajouter et configurer une zone](#ajouter-et-configurer-une-zone). |
 | **Un texte** | Crée un widget texte/HTML avec aperçu en direct. Réglages de police, couleur, fond, alignement et cadre. |
 | **Un lien** | Ajoute un lien vers une page MyHome, un plan Jeedom, une vue ou une URL externe, avec label et icône. |
@@ -86,11 +87,45 @@ Depuis l’éditeur officiel Jeedom, la suppression de l’emplacement d’origi
 
 ---
 
-## Graphiques natifs Jeedom
+## Graphiques
 
-Ajoutez le graphique dans le mode édition du Design Jeedom de la page. Il apparaît dans l’Édition et dans le Design principal. Vous pouvez ensuite déplacer le graphique, le redimensionner et ajuster son Z-index depuis **Édition**. Les séries, la période et les options viennent de la configuration du graphique Jeedom.
+### Ajouter un graphique depuis l’éditeur visuel
+
+Choisissez **Ajouter… → Un graphique** dans la barre d’outils. Le dialogue affiche la liste des commandes historisées avec les options suivantes :
+
+| Option | Description |
+|---|---|
+| **Période** | 30 minutes, heure, jour, semaine, mois, année ou tout |
+| **Légende** | Afficher la légende des séries |
+| **Navigateur** | Barre de navigation temporelle sous le graphique |
+| **Sélecteur de période** | Boutons 1h / 1j / 1s / 1m / 1a / Tout |
+| **Barre de défilement** | Scrollbar horizontale |
+| **Échelles Y indépendantes** | Chaque série possède son propre axe Y |
+| **Grouper les axes Y par unité** | Les séries de même unité partagent un axe |
+| **Fond transparent** | Supprime le fond du graphique |
+
+Cochez les commandes souhaitées, configurez les options de chaque série (type de courbe, couleur, groupement, dérivée…), puis cliquez sur **Ajouter**. Le graphique est placé automatiquement sur la page en tenant compte du menu.
+
+Pour modifier un graphique existant, sélectionnez-le dans la liste ou le canvas, puis cliquez sur **Configurer le graphique**.
+
+### Graphiques natifs Jeedom
+
+Les graphiques ajoutés depuis le mode édition du Design Jeedom de la page apparaissent également dans l’Édition. Vous pouvez les déplacer, les redimensionner et ajuster leur Z-index depuis **Édition**. Les séries, la période et les options viennent de la configuration du graphique Jeedom.
 
 Le graphique reprend la surface du thème MyHome actif, ainsi que les couleurs des axes, de la légende, de l’infobulle, du navigateur et du menu d’export. La courbe noire reprend l’accent du thème. Les autres couleurs de séries et l’option de fond transparent sont conservées.
+
+## Panneaux d'une zone décor liée
+
+Quand une zone décor est liée à un menu_zone (panneaux), l'éditeur visuel affiche des contrôles supplémentaires dans la barre latérale :
+
+| Contrôle | Description |
+|---|---|
+| **Sélecteur de panneau** | Liste déroulante des panneaux disponibles (un par bouton du menu lié) |
+| **Éditer le panneau** | Ouvre l'éditeur de contenu du panneau sélectionné (même interface que l'éditeur de slides du carousel) |
+
+Vous pouvez aussi cliquer directement sur un bouton du menu lié dans le canvas pour activer le panneau correspondant. Le panneau actif est affiché dans la zone décor, les autres sont masqués.
+
+---
 
 ## CSS de la tuile
 
@@ -109,7 +144,7 @@ Sélectionnez un seul équipement dans **Édition**, puis cliquez sur **CSS de l
 
 ## Enregistrer la page
 
-Cliquez sur **Enregistrer la page** pour sauvegarder toutes les modifications de position, taille et CSS effectuées dans l'éditeur visuel. Ce bouton devient actif dès qu'une modification est en attente.
+Cliquez sur **Enregistrer la page** ou appuyez sur **Ctrl+S** (⌘S sur Mac) pour sauvegarder toutes les modifications de position, taille et CSS effectuées dans l'éditeur visuel. Ce bouton devient actif dès qu'une modification est en attente. Le raccourci clavier fonctionne depuis le canvas et la page principale, sauf lorsqu'une boîte de dialogue est ouverte.
 
 :::info
 MyHomeDesign et l’éditeur de Design Jeedom utilisent les mêmes éléments placés dans le Design de la page. Les changements de disposition enregistrés dans l’un sont visibles dans l’autre à la réouverture. Les retouches avancées de CSS se règlent dans **CSS de la tuile**.

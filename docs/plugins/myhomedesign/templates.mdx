@@ -25,9 +25,14 @@ Les templates intégrés couvrent les cas d'usage courants. Ils sont classés pa
 
 ### Binaire (`info.binary`)
 
+#### Capteurs animés (sensor.card)
+
+Le template `sensor.card` affiche une icône SVG animée selon l'état de la commande. Plus de 40 capteurs sont disponibles dans la bibliothèque de capteurs, répartis en catégories : ouvertures, appareils, réseau, chauffage, alertes, électricité, mobilité et divers. Les icônes s'animent selon l'état ON/OFF (rotation ventilateur, flamme cheminée, ondulation chaleur, scintillement LED, faisceau spot, ondes WiFi…).
+
 | Template | Rendu |
 |---|---|
 | `default.card` | Badge état avec libellé on/off configurable |
+| `sensor.card` | Capteur animé SVG (40+ icônes : mouvement, porte, fumée, ventilateur, lumière, volet…) |
 | `horizontal.card` | Indicateur binaire horizontal avec icône |
 | `tmplicon.card` | Icône personnalisable selon l'état |
 | `tmpliconline.card` | Icône + ligne de texte |
@@ -41,9 +46,14 @@ Les templates intégrés couvrent les cas d'usage courants. Ils sont classés pa
 
 ### Numérique (`info.numeric`)
 
+#### Icône capteur (measure.card)
+
+Les templates `measure.card` (température, humidité, puissance…) supportent un paramètre `sensor` qui remplace le pictogramme SVG par défaut par une icône de la bibliothèque de capteurs. La valeur `auto` conserve l'icône native du template.
+
 | Template | Rendu |
 |---|---|
 | `badge.card` | Valeur en badge, unité configurable |
+| `measure.card` | Mesure avec icône capteur configurable (température, humidité, puissance…) |
 | `circle.card` | Jauge circulaire |
 | `compass.card` | Boussole animée (direction du vent, cap…) |
 | `gauge.card` | Jauge linéaire horizontale |

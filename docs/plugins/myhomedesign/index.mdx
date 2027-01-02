@@ -35,8 +35,8 @@ Il s'adresse aux utilisateurs souhaitant aller au-delà du dashboard Jeedom stan
 - **Layouts multi-pages** — Organisez vos pièces en pages distinctes avec leur propre contenu
 - **11 thèmes visuels** — Dark Neon, Glass Night, Light Glass, Electric, Warm Amber, Rose Poudré, Neon, Dark Navy, Dark Tech, Graphite Satin, Jeedom
 - **Cartes d'équipements** — Lumières (couleur, température), volets, thermostat, prises, sécurité, multimédia, scénarios…
-- **Widgets avancés** — Résumé de pièce, aperçu global, monitoring serveur, station météo, météo SwissMétéo, thermostat cadran, timeline, log monitor, plan interactif, zone modale, zone tiroir, zone menu…
-- **Éditeur visuel** — Ajout d'éléments, commandes, zones, textes, liens et images/caméras. Déplacement, alignement et CSS par tuile
+- **Widgets avancés** — Résumé de pièce, aperçu global, monitoring serveur, station météo, météo SwissMétéo, thermostat cadran, switch dial, slider dial, timeline, log monitor, plan interactif, zone modale, zone tiroir, zone menu…
+- **Éditeur visuel** — Ajout d'éléments, commandes, zones, textes, liens et images/caméras. Déplacement, alignement, CSS par tuile et raccourci Ctrl+S
 - **Menu de navigation** — Barre configurable à gauche, à droite, en haut ou en bas
 - **Mise à jour des états** — Mise à jour automatique des valeurs sans rechargement de page
 - **Affichage adaptatif** — Mise à l’échelle du Design en mode Contain ou Cover
@@ -98,6 +98,8 @@ Chaque carte représente un équipement Jeedom et affiche ses commandes de faço
 | **Scénario** | Scénarios Jeedom | Déclenchement, état |
 | **Statut** | Capteurs génériques | Affichage de n'importe quelle commande info |
 | **Universel** | Tout équipement | Carte flexible avec actions et états configurables |
+| **Switch Dial** | Tout on/off | Interrupteur circulaire adaptatif avec icône animée |
+| **Slider Dial** | Variateurs, volets | Cadran circulaire avec variateur, interrupteur et présélections |
 | **Résumé de pièce** | Pièce Jeedom | Synthèse des équipements d'une pièce (lumières allumées, volets ouverts, température…) |
 | **Aperçu global** | Multi-pièces | Vue d'ensemble de tous les objets Jeedom |
 | **Monitoring serveur** | Jeedom / serveur | CPU, RAM, disque, réseau |
@@ -107,9 +109,10 @@ Chaque carte représente un équipement Jeedom et affiche ses commandes de faço
 | **Station Météo** | Plugins weather / swissmeteo | Température, humidité, vent, pression, pluie, arc solaire (13 commandes proxy) |
 | **Zone couleur** | Décoration du Design | Zone colorée pour habiller une partie de la page |
 | **Zone modale** | Décoration / navigation | Bouton ouvrant une fenêtre personnalisable aux couleurs du thème |
+| **Zone carousel** | Décoration / navigation | Zone multi-slides avec contenu positionnable, en-tête auto, dots, flèches et direction configurable |
 | **Zone tiroir** | Décoration / navigation | Zone avec tiroir coulissant (droite, gauche, haut, bas), dimensions et opacité indépendantes |
-| **Zone menu** | Navigation | Zone de menu autonome configurable (hamburger, tuile, repliable), indépendante du menu global |
-| **Plan interactif** | Plans d'étages | Carousel multi-étages avec icônes d'équipements, zones lumineuses, jour/nuit et commandes temps réel |
+| **Zone menu** | Navigation | Menu autonome avec boutons personnalisables, 4 styles visuels, liens vers des Designs externes, panneaux liés et redimensionnement adaptatif |
+| **Plan interactif** | Plans d'étages | Carousel multi-étages avec icônes d'équipements, zones lumineuses, jour/nuit, commandes temps réel et 4 modes d'adaptation des images |
 | **Dark Neon Card** | Thème dark_neon | Carte spécialisée pour le thème Dark Neon |
 | **Notification** | Alertes | Affichage de notifications |
 
@@ -136,9 +139,22 @@ Le type est auto-détecté depuis le `generic_type` de l'équipement, mais peut 
 
 **Alertes visuelles** — Les détecteurs déclenchent un overlay coloré configurable et le carousel navigue automatiquement vers l'étage concerné. Les indicateurs (dots) affichent l'état par étage : neutre, lumière active (ambre) ou alerte (rouge clignotant).
 
-**Actions directes** — Associez une commande action (et optionnellement une commande OFF) à une icône pour allumer/éteindre au clic.
+**Actions directes** — Associez une commande action (et optionnellement une commande OFF) à une icône pour allumer/éteindre au clic. Pour les zones lumière, variateur et prise, un menu déroulant permet de choisir le widget de la modale : widget par défaut, **Switch Dial** ou **Slider Dial**. Chaque widget modale dispose de ses propres paramètres, configurables depuis le bouton **Personnaliser le widget**.
 
-**Rotation automatique** — Délai configurable (en secondes) pour défiler les étages. La rotation se met en pause pendant 30 s après une interaction utilisateur et s'arrête si une alerte est active.
+**Adaptation des images** — 4 modes d'affichage configurables :
+
+| Mode | Comportement |
+|---|---|
+| **Image entière (contain)** | L'image est affichée en entier, proportions conservées |
+| **Remplir (cover)** | L'image remplit la surface avec recadrage centré |
+| **Étirer (stretch)** | L'image est étirée sur toute la surface |
+| **Automatique** | La hauteur est calculée depuis la largeur de l'image (comportement par défaut) |
+
+Les dimensions du placement (largeur × hauteur en pixels) sont configurables dans le dialogue de l'éditeur visuel.
+
+**En-tête et navigation** — L'en-tête (titre + indicateurs) peut être réglé sur **Auto** (visible uniquement à partir de deux étages), **Visible** ou **Masqué**. Les **flèches**, les **points de navigation** (dots) et le **titre** de l'étage courant sont contrôlables indépendamment.
+
+**Rotation automatique** — Délai configurable (en secondes) pour défiler les étages. La rotation se met en pause pendant 30 s après une interaction utilisateur et s'arrête si une alerte est active. La navigation (flèches, indicateurs, rotation) est automatiquement masquée pour les carrousels à un seul étage.
 
 **Configuration par zone** — Nom, type, forme, équipement source, commande info, commande action ON/OFF, couleur d'alerte, valeur max (dimmer/volet), inversion d'état, activation de la zone lumineuse, position de l'icône (%).
 
@@ -160,6 +176,15 @@ Bouton ouvrant une **fenêtre flottante** positionnée au centre de l'écran.
 | Animation | Ouverture en fondu, zoom ou sans animation |
 | Thème | Auto (thème du projet) ou thème fixe parmi les 11 thèmes |
 | Transparent | Fond de la fenêtre ou du bouton transparent |
+
+**Apparence locale des éléments** — Dans les compositions (modales, tiroirs, carousels), les commandes et équipements placés disposent de réglages d'apparence locaux :
+
+| Réglage | Commandes | Équipements |
+|---|---|---|
+| **Échelle** | Zoom 25–200 % | — |
+| **Opacité du fond** | 0–100 % (fond semi-transparent) | 0–100 % (fond semi-transparent adapté à l'état ON/OFF) |
+| **Masquer le nom** | Oui | Oui |
+| **Masquer l'état** | Oui | — |
 
 ### Zone tiroir
 
@@ -185,13 +210,29 @@ Menu de navigation **autonome** que vous placez librement sur une page, indépen
 |---|---|
 | Orientation | Horizontal, vertical ou grille |
 | Affichage | Icône + texte, icône seule ou texte seul |
+| Style | Classique, boutons, capsules (pill) ou souligné (line) |
+| Position de l'icône | À gauche, au-dessus ou à droite du texte (visible en mode icône + texte) |
+| Alignement du contenu | Automatique, gauche, centre ou droite |
+| Redimensionnement | Adaptatif (icônes et texte s'ajustent via container queries) ou fixe |
+| Colonnes | Nombre de colonnes en mode grille (0 = auto) |
+| Espacement | Écart entre les boutons (0–32 px) |
 | Taille icône | 8 à 96 px |
 | Taille police | 8 à 48 px |
 | Opacité fond | 0–100 % |
 | Bordure | Afficher/masquer (visible uniquement si opacité > 0) |
 | Onglets | Tous les onglets du menu projet ou sélection manuelle |
+| Zone liée | Associer le menu à une zone décor pour basculer entre des panneaux superposés |
+| Masquer les onglets généraux | N'afficher que les boutons personnalisés (panneaux locaux) |
 
-Les entrées du menu suivent la configuration du menu global du projet (pages, icônes, libellés). L'onglet actif est mis en surbrillance avec la couleur d'accent du thème.
+**Boutons personnalisés** — En plus des onglets hérités du menu global, vous pouvez ajouter des boutons libres avec un libellé, une icône, une image et une destination (page du projet ou Design Jeedom externe). Chaque bouton hérité peut aussi être personnalisé individuellement sans modifier le menu global.
+
+**Tri par glisser-déposer** — Les boutons peuvent être réorganisés par drag & drop ou par les boutons ↑/↓. Le bouton **Ordre du menu général** rétablit l'ordre par défaut.
+
+**Liens vers des Designs externes** — Un bouton peut pointer vers un Design Jeedom hors du projet. Le clic navigue vers ce Design.
+
+**Panneaux liés** — Un menu peut être lié à une zone décor. Dans ce mode, les boutons du menu basculent entre des panneaux superposés dans la zone décor, sans navigation de page. Activez **Masquer les onglets généraux** pour n'afficher que les boutons personnalisés. Chaque bouton correspond à un panneau de la zone liée, éditable depuis l'éditeur visuel.
+
+L'onglet actif est mis en surbrillance avec la couleur d'accent du thème.
 
 ### Accent couleur
 
@@ -305,6 +346,7 @@ La configuration d'un projet myHome est organisée en six onglets. Chaque page c
 |---|---|
 | [Templates de commandes](./templates) | Catalogue complet des templates intégrés par sous-type |
 | [Widgets](./widgets) | Catalogue complet des widgets disponibles et leurs paramètres |
+| [Tutoriels vidéo](./tutoriels-video) | Vidéos de présentation et prise en main |
 
 ---
 
